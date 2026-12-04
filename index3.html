@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#04060B">
+<meta name="description" content="LODOS.DEV — İstanbul merkezli bağımsız oyun ve yazılım stüdyosu. Unity, Godot, WebGL ve modern web ile oynanabilir dünyalar.">
+<title>LODOS.DEV // Oyun & Yazılım Stüdyosu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/effects.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-theme="phos" data-hue="hero">
+
+<div class="boot" id="boot" aria-hidden="true">
+  <div class="boot-inner">
+    <pre class="boot-log" id="bootLog"></pre>
+    <div class="boot-bar"><i></i></div>
+    <span class="boot-skip">ATLAMAK İÇİN TIKLA</span>
+  </div>
+</div>
+
+<div class="progress" id="progressBar" aria-hidden="true"></div>
+<canvas id="starfield" aria-hidden="true"></canvas>
+<div class="scanlines" aria-hidden="true"></div>
+<div class="crt" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="reticle" id="cursor" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <div class="container nav-in">
+    <a href="#hero" class="logo" aria-label="LODOS.DEV ana üs">
+      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+        <defs><linearGradient id="lgLogo" x1="0" y1="0" x2="32" y2="32">
+          <stop offset="0" stop-color="#39FF88"/><stop offset=".5" stop-color="#22E4FF"/><stop offset="1" stop-color="#FF2E88"/></linearGradient></defs>
+        <path d="M4 4h10v4H8v6H4z" fill="url(#lgLogo)"/>
+        <path d="M18 4h10v10h-4V8h-6z" fill="url(#lgLogo)" opacity=".8"/>
+        <path d="M4 18h4v6h6v4H4z" fill="url(#lgLogo)" opacity=".8"/>
+        <path d="M24 18h4v10H18v-4h6z" fill="url(#lgLogo)"/>
+        <rect x="13" y="13" width="6" height="6" fill="#FF2E88"/>
+      </svg>
+      <span class="logo-txt">LODOS<b>.DEV</b></span>
+    </a>
+
+    <nav class="nav-links" aria-label="Bölümler">
+      <a class="nlink" href="#skills"><em>01</em>YETENEK</a>
+      <a class="nlink" href="#quests"><em>02</em>GÖREVLER</a>
+      <a class="nlink" href="#process"><em>03</em>BOSS RUSH</a>
+      <a class="nlink" href="#terminal"><em>04</em>TERMİNAL</a>
+      <a class="nlink" href="#reviews"><em>05</em>SKORLAR</a>
+      <a class="nlink" href="#pricing"><em>06</em>PAKETLER</a>
+    </nav>
+
+    <div class="nav-hud">
+      <button class="lvl-badge" id="achBtn" aria-label="Başarımları aç">
+        <span class="lvl-num" id="hudLevel">LV.01</span>
+        <span class="lvl-bar"><i id="hudXp"></i></span>
+        <span class="lvl-xp" id="hudXpText">0/100 XP</span>
+      </button>
+      <button class="icon-btn" id="soundBtn" aria-pressed="true" aria-label="Sesi kapat">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="wave1" d="M16.5 8.5a5 5 0 0 1 0 7"/><path class="wave2" d="M19 6a9 9 0 0 1 0 12"/><path class="mute-x" d="M17 9l5 6M22 9l-5 6"/></svg>
+        <span class="sr-only" id="soundLabel">Ses açık</span>
+      </button>
+      <button class="icon-btn" id="setBtn" aria-label="HUD ayarları">
+        <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>
+      </button>
+      <a href="#contact" class="btn btn-primary btn-sm">YENİ OYUN</a>
+      <button class="burger" id="burger" aria-label="Menüyü aç" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mmenu" id="mobileMenu">
+  <a class="mlink" href="#skills"><em>01</em>YETENEK AĞACI</a>
+  <a class="mlink" href="#quests"><em>02</em>GÖREV KAYITLARI</a>
+  <a class="mlink" href="#process"><em>03</em>BOSS RUSH</a>
+  <a class="mlink" href="#terminal"><em>04</em>TERMİNAL</a>
+  <a class="mlink" href="#reviews"><em>05</em>SKOR TABLOSU</a>
+  <a class="mlink" href="#pricing"><em>06</em>PAKETLER</a>
+  <a class="mlink" href="#faq"><em>07</em>SSS</a>
+  <a class="mlink" href="#contact"><em>08</em>YENİ OYUN KUR</a>
+  <div class="mfoot"><span>merhaba@lodos.dev</span><span>İSTANBUL // 41.02°N</span></div>
+</div>
+
+<!-- ================= HUD ÇEKMECELERİ ================= -->
+<div class="drawer-scrim" id="drawerScrim" hidden></div>
+
+<aside class="drawer" id="achPanel" aria-label="Başarımlar" hidden>
+  <div class="drawer-head">
+    <h3>BAŞARIMLAR</h3>
+    <button class="icon-btn" data-drawer-close aria-label="Kapat"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="drawer-sub"><span id="achCount">0 / 8</span> açıldı · <span id="achXp">0</span> XP toplandı</div>
+  <div class="drawer-body" id="achList"></div>
+</aside>
+
+<aside class="drawer" id="setPanel" aria-label="HUD ayarları" hidden>
+  <div class="drawer-head">
+    <h3>SİSTEM AYARLARI</h3>
+    <button class="icon-btn" data-drawer-close aria-label="Kapat"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="drawer-sub">Görüntü ve ses ayarları anında uygulanır.</div>
+  <div class="drawer-body">
+    <label class="switch"><input type="checkbox" id="setSound" checked><span class="track"><i></i></span><span class="sw-txt">SES EFEKTLERİ<small>Arayüz blip'leri ve ödül sesleri</small></span></label>
+    <label class="switch"><input type="checkbox" id="setCrt" checked><span class="track"><i></i></span><span class="sw-txt">CRT MODU<small>Vinyet, flicker ve renk kayması</small></span></label>
+    <label class="switch"><input type="checkbox" id="setScan" checked><span class="track"><i></i></span><span class="sw-txt">TARAMA ÇİZGİLERİ<small>Ekranda yatay phosphor çizgileri</small></span></label>
+    <label class="switch"><input type="checkbox" id="setParticles" checked><span class="track"><i></i></span><span class="sw-txt">PARÇACIKLAR<small>Yıldız alanı ve ödül patlamaları</small></span></label>
+    <label class="switch"><input type="checkbox" id="setMotion" checked><span class="track"><i></i></span><span class="sw-txt">ANİMASYON<small>Kapatırsan tüm hareket durur</small></span></label>
+    <div class="set-block">
+      <span class="set-title">ACCENT TEMASI</span>
+      <div class="swatches">
+        <button class="swatch active" data-theme="phos" style="--sw:#39FF88" aria-label="Phosphor yeşili"></button>
+        <button class="swatch" data-theme="cyan" style="--sw:#22E4FF" aria-label="Elektrik mavisi"></button>
+        <button class="swatch" data-theme="magenta" style="--sw:#FF2E88" aria-label="Hot magenta"></button>
+        <button class="swatch" data-theme="amber" style="--sw:#FFB020" aria-label="Amber"></button>
+        <button class="swatch" data-theme="violet" style="--sw:#A855F7" aria-label="Menekşe"></button>
+      </div>
+    </div>
+    <div class="set-block">
+      <span class="set-title">İLERLEME</span>
+      <button class="btn btn-danger btn-block" id="resetProgress">İLERLEMEYİ SIFIRLA</button>
+      <p class="set-note">XP, seviye ve başarımlar bu tarayıcıda saklanır.</p>
+    </div>
+  </div>
+</aside>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero" id="hero" data-hue="hero">
+  <div class="floor" aria-hidden="true"></div>
+  <i class="glow" data-parallax="0.10" style="--g:rgba(57,255,136,.16);top:-14%;left:-10%"></i>
+  <i class="glow" data-parallax="-0.07" style="--g:rgba(255,46,136,.14);bottom:-22%;right:-8%"></i>
+  <div class="container hero-in">
+    <div class="hero-left">
+      <p class="tagline" data-reveal><i class="led"></i> SİSTEM ÇEVRİMİÇİ <span>//</span> İSTANBUL MERKEZLİ BAĞIMSIZ STÜDYO</p>
+      <h1 class="hero-title">
+        <span class="ln"><span class="wd glitch" data-text="KOD YAZAR." style="--d:.05s">KOD YAZAR.</span></span>
+        <span class="ln"><span class="wd grad" style="--d:.16s">DÜNYA KURAR.</span></span>
+      </h1>
+      <p class="type-line" data-reveal style="--d:.3s"><span class="prompt">&gt;</span> <span id="typeLine"></span><i class="caret"></i></p>
+      <div class="hero-cta" data-reveal style="--d:.4s">
+        <a href="#quests" class="btn btn-primary" id="startBtn">▶ OYUNA BAŞLA</a>
+        <a href="#terminal" class="btn btn-ghost" id="termBtn">⌘ TERMİNALİ AÇ</a>
+      </div>
+      <div class="hero-stats" data-reveal style="--d:.5s" data-stagger>
+        <div class="stat"><b class="stat-val" data-count="120" data-suffix="+">0</b><span>SHIPPED BUILD</span></div>
+        <div class="stat"><b class="stat-val" data-count="9">0</b><span>YIL XP</span></div>
+        <div class="stat"><b class="stat-val" data-count="14">0</b><span>ÖDÜL</span></div>
+        <div class="stat"><b class="stat-val" data-count="98" data-prefix="%">0</b><span>MEMNUNİYET</span></div>
+      </div>
+    </div>
+
+    <aside class="player-card brk" data-reveal style="--d:.25s">
+      <div class="pc-top">
+        <div class="pc-ava">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" fill="#0A1020"/>
+            <g fill="#39FF88"><rect x="16" y="12" width="32" height="8"/><rect x="12" y="20" width="8" height="20"/><rect x="44" y="20" width="8" height="20"/></g>
+            <g fill="#22E4FF"><rect x="22" y="26" width="8" height="8"/><rect x="34" y="26" width="8" height="8"/></g>
+            <rect x="24" y="42" width="16" height="4" fill="#FF2E88"/>
+            <rect x="16" y="48" width="32" height="6" fill="#A855F7" opacity=".8"/>
+          </svg>
+        </div>
+        <div class="pc-id">
+          <span class="pc-tag">PLAYER PROFILE</span>
+          <strong>LODOS.dev</strong>
+          <span class="pc-class">Creative Developer · Game Studio</span>
+        </div>
+        <span class="pc-lvl" id="playerLevel">01</span>
+      </div>
+      <div class="pc-xp">
+        <div class="pc-xp-top"><span>DENEYİM</span><span id="playerXpText">0 / 100 XP</span></div>
+        <div class="xpbar"><i id="playerXp"></i></div>
+      </div>
+      <ul class="pc-stats">
+        <li><span>STR</span><em>Kod Kalitesi</em><b class="mini"><i style="--w:95%"></i></b><u>95</u></li>
+        <li><span>INT</span><em>Oyun Tasarımı</em><b class="mini"><i style="--w:92%"></i></b><u>92</u></li>
+        <li><span>AGI</span><em>Teslim Hızı</em><b class="mini"><i style="--w:88%"></i></b><u>88</u></li>
+        <li><span>LCK</span><em>Kahve Kritik</em><b class="mini"><i style="--w:100%"></i></b><u>∞</u></li>
+      </ul>
+      <div class="pc-foot"><span class="led"></span> LONCA: KARAKÖY/IST <span>·</span> 2 SLOT AÇIK</div>
+    </aside>
+  </div>
+  <a href="#skills" class="press-start" aria-label="Aşağı kaydır">▼ PRESS START ▼</a>
+</section>
+
+<!-- ================= STACK ================= -->
+<section class="ticker" aria-label="Teknoloji yığını">
+  <div class="ticker-track">
+    <div class="ticker-grp"><span>UNITY</span><i>◆</i><span>GODOT 4</span><i>◆</i><span>TYPESCRIPT</span><i>◆</i><span>NEXT.JS</span><i>◆</i><span>WEBGL / GLSL</span><i>◆</i><span>RUST</span><i>◆</i><span>NODE</span><i>◆</i><span>POSTGRES</span><i>◆</i><span>BLENDER</span><i>◆</i><span>FIGMA</span><i>◆</i></div>
+    <div class="ticker-grp" aria-hidden="true"><span>UNITY</span><i>◆</i><span>GODOT 4</span><i>◆</i><span>TYPESCRIPT</span><i>◆</i><span>NEXT.JS</span><i>◆</i><span>WEBGL / GLSL</span><i>◆</i><span>RUST</span><i>◆</i><span>NODE</span><i>◆</i><span>POSTGRES</span><i>◆</i><span>BLENDER</span><i>◆</i><span>FIGMA</span><i>◆</i></div>
+  </div>
+</section>
+
+<!-- ================= YETENEK ================= -->
+<section class="section" id="skills" data-hue="skills">
+  <i class="glow" style="--g:rgba(34,228,255,.13);top:-6%;right:-12%"></i>
+  <div class="container split">
+    <div class="split-sticky" data-reveal>
+      <p class="kicker">01 / YETENEK AĞACI</p>
+      <h2 class="h2">BUILD'İMİZİ <em>İNCELE.</em></h2>
+      <p class="lead">Altı dal, tek ekip. Bir oyunu prototipten mağazaya, bir ürünü fikirden ölçeğe taşıyan yetenek seti — hepsi aynı çatı altında, aynı kod tabanında.</p>
+      <div class="radar-wrap brk" id="radar">
+        <svg viewBox="0 0 300 280" role="img" aria-label="Yetenek radarı: Frontend 95, Oyun 92, Backend 85, 3D 78, Netcode 72, UX 88">
+          <defs>
+            <linearGradient id="rgFill" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#39FF88" stop-opacity=".55"/><stop offset=".55" stop-color="#22E4FF" stop-opacity=".4"/><stop offset="1" stop-color="#FF2E88" stop-opacity=".45"/>
+            </linearGradient>
+          </defs>
+          <g fill="none" stroke="rgba(120,160,220,.18)" stroke-width="1">
+            <polygon points="150,35 236.6,85 236.6,185 150,235 63.4,185 63.4,85"/>
+            <polygon points="150,60 214.9,97.5 214.9,172.5 150,210 85.1,172.5 85.1,97.5"/>
+            <polygon points="150,85 193.3,110 193.3,160 150,185 106.7,160 106.7,110"/>
+            <polygon points="150,110 171.6,122.5 171.6,147.5 150,160 128.4,147.5 128.4,122.5"/>
+            <path d="M150 135L150 35M150 135L236.6 85M150 135L236.6 185M150 135L150 235M150 135L63.4 185M150 135L63.4 85"/>
+          </g>
+          <polygon class="radar-poly" points="150,40 229.7,89 223.6,177.5 150,213 87.6,171 73.8,91" fill="url(#rgFill)" stroke="#39FF88" stroke-width="2"/>
+          <g class="radar-dots" fill="#E6F0FF">
+            <circle cx="150" cy="40" r="3"/><circle cx="229.7" cy="89" r="3"/><circle cx="223.6" cy="177.5" r="3"/>
+            <circle cx="150" cy="213" r="3"/><circle cx="87.6" cy="171" r="3"/><circle cx="73.8" cy="91" r="3"/>
+          </g>
+          <g class="radar-lbl" fill="#8FA3C0" font-size="10" font-family="JetBrains Mono, monospace" text-anchor="middle">
+            <text x="150" y="20">FE 95</text><text x="252" y="76">OYUN 92</text><text x="252" y="200">BE 85</text>
+            <text x="150" y="262">3D 78</text><text x="48" y="200">NET 72</text><text x="48" y="76">UX 88</text>
+          </g>
+        </svg>
+      </div>
+      <a href="#contact" class="btn btn-ghost">PARTİ KURALIM</a>
+    </div>
+
+    <div class="skill-list" data-stagger>
+      <article class="skill brk" style="--sc:#39FF88">
+        <div class="sk-head"><span class="sk-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6M13 4l-2 16"/></svg></span>
+          <div><h3>Frontend Mimari</h3><span class="sk-sub">React · Next.js · TypeScript</span></div><span class="sk-lv">LV.9</span></div>
+        <div class="xpbar sm"><i data-bar="95"></i></div>
+        <p>Ölçeklenen design system'ler, 90+ Lighthouse, sıfır layout shift. Kod teslim değil, bakım yapılabilir sistem teslim ederiz.</p>
+        <div class="tags"><span class="tag">Next.js</span><span class="tag">TS</span><span class="tag">Design System</span></div>
+        <span class="perk">+ PERK: 1.4s LCP garantisi</span>
+      </article>
+
+      <article class="skill brk" style="--sc:#FF2E88">
+        <div class="sk-head"><span class="sk-ic"><svg class="ic" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="12" rx="4"/><path d="M7 11v4M5 13h4M16 12h.01M18.5 15h.01"/></svg></span>
+          <div><h3>Oyun Geliştirme</h3><span class="sk-sub">Unity · Godot 4 · C#</span></div><span class="sk-lv">LV.9</span></div>
+        <div class="xpbar sm"><i data-bar="92"></i></div>
+        <p>Arcade feel, sıkı game loop, procedural üretim. Prototipten Steam ve mobil mağaza lansmanına kadar tüm zincir.</p>
+        <div class="tags"><span class="tag">Unity</span><span class="tag">Godot</span><span class="tag">Game Feel</span></div>
+        <span class="perk">+ PERK: 60 FPS sabit kare bütçesi</span>
+      </article>
+
+      <article class="skill brk" style="--sc:#4DA3FF">
+        <div class="sk-head"><span class="sk-ic"><svg class="ic" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
+          <div><h3>Backend & API</h3><span class="sk-sub">Node · Rust · Postgres</span></div><span class="sk-lv">LV.8</span></div>
+        <div class="xpbar sm"><i data-bar="85"></i></div>
+        <p>Ölçülebilir servisler, temiz şemalar, gerçek observability. Yük testi yapılmamış hiçbir endpoint yayına çıkmaz.</p>
+        <div class="tags"><span class="tag">Node</span><span class="tag">Rust</span><span class="tag">Postgres</span></div>
+        <span class="perk">+ PERK: %99.9 uptime</span>
+      </article>
+
+      <article class="skill brk" style="--sc:#A855F7">
+        <div class="sk-head"><span class="sk-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span>
+          <div><h3>3D & Shader</h3><span class="sk-sub">GLSL · Three.js · Blender</span></div><span class="sk-lv">LV.8</span></div>
+        <div class="xpbar sm"><i data-bar="78"></i></div>
+        <p>Web'de çalışan gerçek zamanlı sahneler, custom shader'lar ve optimize edilmiş varlık pipeline'ı.</p>
+        <div class="tags"><span class="tag">GLSL</span><span class="tag">Three.js</span><span class="tag">Blender</span></div>
+        <span class="perk">+ PERK: 2MB altı sahne bütçesi</span>
+      </article>
+
+      <article class="skill brk" style="--sc:#22E4FF">
+        <div class="sk-head"><span class="sk-ic"><svg class="ic" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7 7.5l4 8M17 7.5l-4 8M7.5 6h9"/></svg></span>
+          <div><h3>Multiplayer / Netcode</h3><span class="sk-sub">WebSocket · Rollback · ECS</span></div><span class="sk-lv">LV.7</span></div>
+        <div class="xpbar sm"><i data-bar="72"></i></div>
+        <p>Gecikme toleranslı senkronizasyon, otoriter sunucu, hile direnci ve eşleştirme servisleri.</p>
+        <div class="tags"><span class="tag">WebSocket</span><span class="tag">Rollback</span><span class="tag">Matchmaking</span></div>
+        <span class="perk">+ PERK: 120ms altında hissedilen gecikme</span>
+      </article>
+
+      <article class="skill brk" style="--sc:#FFB020">
+        <div class="sk-head"><span class="sk-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 7-8"/><path d="M14 7h6v6"/></svg></span>
+          <div><h3>UX & Büyüme</h3><span class="sk-sub">Araştırma · Motion · A/B</span></div><span class="sk-lv">LV.9</span></div>
+        <div class="xpbar sm"><i data-bar="88"></i></div>
+        <p>Onboarding hunileri, retention eğrileri ve ölçülebilir tasarım kararları. Lansman bitiş değil, ilk save dosyası.</p>
+        <div class="tags"><span class="tag">Araştırma</span><span class="tag">Motion</span><span class="tag">A/B</span></div>
+        <span class="perk">+ PERK: +%38 D1 retention</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GÖREVLER ================= -->
+<section class="section" id="quests" data-hue="quests">
+  <i class="glow" style="--g:rgba(168,85,247,.15);top:4%;left:-14%"></i>
+  <div class="container">
+    <div class="q-head" data-reveal>
+      <div>
+        <p class="kicker">02 / GÖREV KAYITLARI</p>
+        <h2 class="h2">TAMAMLANAN <em>GÖREVLER.</em></h2>
+      </div>
+      <div class="qfilters" role="group" aria-label="Görev filtresi">
+        <button class="qf active" data-filter="all">TÜMÜ<span></span></button>
+        <button class="qf" data-filter="oyun">OYUN<span></span></button>
+        <button class="qf" data-filter="web">WEB<span></span></button>
+        <button class="qf" data-filter="mobil">MOBİL<span></span></button>
+        <button class="qf" data-filter="arge">AR-GE<span></span></button>
+      </div>
+    </div>
+    <p class="q-count" id="questCount" aria-live="polite">6 kayıt listeleniyor</p>
+
+    <div class="q-grid" id="questGrid" data-stagger>
+      <article class="quest" data-cat="oyun" data-q="q1" data-rarity="legendary" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Neon Drift görev detayını aç">
+        <span class="ribbon">EFSANEVİ</span>
+        <div class="q-art">
+          <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs><linearGradient id="a1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#170A2E"/><stop offset="1" stop-color="#3B0F45"/></linearGradient></defs>
+            <rect width="400" height="260" fill="url(#a1)"/>
+            <circle cx="200" cy="118" r="52" fill="#FF2E88" opacity=".85"/>
+            <g stroke="#0A0616" stroke-width="4"><path d="M148 100h104M148 112h104M148 126h104M148 142h104"/></g>
+            <g stroke="#22E4FF" stroke-width="1.5" opacity=".8">
+              <path d="M0 260L150 150M80 260L175 150M200 260L200 150M320 260L225 150M400 260L250 150"/>
+              <path d="M0 175h400M0 196h400M0 222h400M0 254h400"/>
+            </g>
+            <path d="M0 150h400" stroke="#FFB020" stroke-width="2"/>
+            <g fill="#E6F0FF" opacity=".7"><rect x="30" y="30" width="3" height="3"/><rect x="90" y="55" width="3" height="3"/><rect x="330" y="40" width="3" height="3"/><rect x="370" y="80" width="3" height="3"/></g>
+          </svg>
+          <span class="q-open">DETAYI AÇ ▸</span>
+        </div>
+        <div class="q-body">
+          <div class="q-meta"><span class="q-id">Q-001</span><span class="q-diff" aria-label="Zorluk 5/5">★★★★★</span></div>
+          <h3>NEON DRIFT</h3>
+          <p class="q-client">Arcade Racer · Unity + WebGL</p>
+          <div class="q-loot"><span>1.2M oynanma</span><span>60 FPS</span></div>
+          <div class="q-foot"><span class="status done">TAMAMLANDI</span><span class="q-xp">+2400 XP</span></div>
+        </div>
+      </article>
+
+      <article class="quest" data-cat="web" data-q="q2" data-rarity="epic" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Mavi Rota görev detayını aç">
+        <span class="ribbon">DESTANSI</span>
+        <div class="q-art">
+          <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs><linearGradient id="a2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#061428"/><stop offset="1" stop-color="#0B2A4A"/></linearGradient></defs>
+            <rect width="400" height="260" fill="url(#a2)"/>
+            <circle cx="312" cy="62" r="38" fill="#FFB020" opacity=".9"/>
+            <path d="M-10 170Q60 132 130 170T270 170T410 170" fill="none" stroke="#22E4FF" stroke-width="3"/>
+            <path d="M-10 200Q60 162 130 200T270 200T410 200" fill="none" stroke="#4DA3FF" stroke-width="3" opacity=".8"/>
+            <path d="M-10 230Q60 192 130 230T270 230T410 230" fill="none" stroke="#E6F0FF" stroke-width="2" opacity=".35"/>
+            <path d="M40 110C110 50 200 120 268 70" fill="none" stroke="#39FF88" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round"/>
+            <circle cx="40" cy="110" r="6" fill="#39FF88"/><rect x="262" y="64" width="12" height="12" fill="#FF2E88"/>
+          </svg>
+          <span class="q-open">DETAYI AÇ ▸</span>
+        </div>
+        <div class="q-body">
+          <div class="q-meta"><span class="q-id">Q-002</span><span class="q-diff" aria-label="Zorluk 4/5">★★★★☆</span></div>
+          <h3>MAVİ ROTA</h3>
+          <p class="q-client">Seyahat Platformu · Next.js</p>
+          <div class="q-loot"><span>+%212 dönüşüm</span><span>1.4s LCP</span></div>
+          <div class="q-foot"><span class="status live">YAYINDA</span><span class="q-xp">+1800 XP</span></div>
+        </div>
+      </article>
+
+      <article class="quest" data-cat="oyun" data-q="q3" data-rarity="epic" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Void Protocol görev detayını aç">
+        <span class="ribbon">DESTANSI</span>
+        <div class="q-art">
+          <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs><radialGradient id="a3" cx=".5" cy=".5"><stop offset="0" stop-color="#2A1050"/><stop offset="1" stop-color="#0A0718"/></radialGradient></defs>
+            <rect width="400" height="260" fill="url(#a3)"/>
+            <g stroke="rgba(168,85,247,.35)" stroke-width="1">
+              <path d="M0 40h400M0 80h400M0 120h400M0 160h400M0 200h400M0 240h400"/>
+              <path d="M40 0v260M80 0v260M120 0v260M160 0v260M200 0v260M240 0v260M280 0v260M320 0v260M360 0v260"/>
+            </g>
+            <g fill="#A855F7" opacity=".55"><rect x="80" y="80" width="40" height="40"/><rect x="240" y="120" width="40" height="40"/><rect x="160" y="160" width="40" height="40"/><rect x="280" y="40" width="40" height="40"/></g>
+            <circle cx="200" cy="120" r="34" fill="none" stroke="#FF2E88" stroke-width="3"/>
+            <circle cx="200" cy="120" r="18" fill="#FF2E88" opacity=".8"/>
+            <rect x="118" y="118" width="10" height="10" fill="#39FF88"/>
+            <rect x="196" y="196" width="10" height="10" fill="#FFB020"/>
+          </svg>
+          <span class="q-open">DETAYI AÇ ▸</span>
+        </div>
+        <div class="q-body">
+          <div class="q-meta"><span class="q-id">Q-003</span><span class="q-diff" aria-label="Zorluk 5/5">★★★★★</span></div>
+          <h3>VOID PROTOCOL</h3>
+          <p class="q-client">Roguelike · Godot 4</p>
+          <div class="q-loot"><span>3 ödül</span><span>%38 D1</span></div>
+          <div class="q-foot"><span class="status done">TAMAMLANDI</span><span class="q-xp">+2100 XP</span></div>
+        </div>
+      </article>
+
+      <article class="quest" data-cat="mobil" data-q="q4" data-rarity="rare" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Anadolu Finans görev detayını aç">
+        <span class="ribbon">NADİR</span>
+        <div class="q-art">
+          <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs><linearGradient id="a4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#05122A"/><stop offset="1" stop-color="#0C1F3D"/></linearGradient></defs>
+            <rect width="400" height="260" fill="url(#a4)"/>
+            <rect x="150" y="26" width="100" height="208" rx="14" fill="#0A1020" stroke="#4DA3FF" stroke-width="2"/>
+            <rect x="182" y="34" width="36" height="5" rx="2" fill="#4DA3FF" opacity=".6"/>
+            <g><rect x="166" y="150" width="12" height="50" fill="#4DA3FF"/><rect x="186" y="120" width="12" height="80" fill="#22E4FF"/><rect x="206" y="136" width="12" height="64" fill="#39FF88"/><rect x="226" y="96" width="12" height="104" fill="#39FF88"/></g>
+            <path d="M164 130L188 104L208 116L238 74" fill="none" stroke="#FFB020" stroke-width="2.5" stroke-linecap="round"/>
+            <g stroke="#39FF88" stroke-width="2" opacity=".7"><path d="M60 200v-40M56 172h8M56 190h8"/><path d="M92 180v-52M88 160h8M88 172h8"/></g>
+            <g stroke="#FF3B5C" stroke-width="2" opacity=".7"><path d="M320 190v-46M316 158h8M316 178h8"/><path d="M348 210v-40M344 182h8M344 198h8"/></g>
+          </svg>
+          <span class="q-open">DETAYI AÇ ▸</span>
+        </div>
+        <div class="q-body">
+          <div class="q-meta"><span class="q-id">Q-004</span><span class="q-diff" aria-label="Zorluk 3/5">★★★☆☆</span></div>
+          <h3>ANADOLU FİNANS</h3>
+          <p class="q-client">Yatırım Uygulaması · React Native</p>
+          <div class="q-loot"><span>4.8 puan</span><span>250K kullanıcı</span></div>
+          <div class="q-foot"><span class="status live">YAYINDA</span><span class="q-xp">+1500 XP</span></div>
+        </div>
+      </article>
+
+      <article class="quest" data-cat="arge" data-q="q5" data-rarity="legendary" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Shader Lab görev detayını aç">
+        <span class="ribbon">EFSANEVİ</span>
+        <div class="q-art">
+          <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs><radialGradient id="a5" cx=".5" cy=".5"><stop offset="0" stop-color="#FF2E88"/><stop offset=".45" stop-color="#A855F7"/><stop offset="1" stop-color="#080A18"/></radialGradient></defs>
+            <rect width="400" height="260" fill="#080A18"/>
+            <circle cx="200" cy="130" r="96" fill="url(#a5)" opacity=".75"/>
+            <g fill="none" stroke="#22E4FF" stroke-width="1.5" opacity=".7">
+              <circle cx="200" cy="130" r="30"/><circle cx="200" cy="130" r="52"/><circle cx="200" cy="130" r="74"/><circle cx="200" cy="130" r="96"/>
+            </g>
+            <path d="M104 130q48-46 96 0t96 0" fill="none" stroke="#39FF88" stroke-width="2.5"/>
+            <path d="M104 150q48-46 96 0t96 0" fill="none" stroke="#FFB020" stroke-width="2" opacity=".8"/>
+            <g fill="#E6F0FF" opacity=".5"><circle cx="60" cy="40" r="2"/><circle cx="340" cy="60" r="2"/><circle cx="80" cy="220" r="2"/><circle cx="330" cy="210" r="2"/></g>
+          </svg>
+          <span class="q-open">DETAYI AÇ ▸</span>
+        </div>
+        <div class="q-body">
+          <div class="q-meta"><span class="q-id">Q-005</span><span class="q-diff" aria-label="Zorluk 5/5">★★★★★</span></div>
+          <h3>SHADER LAB</h3>
+          <p class="q-client">Açık Kaynak GLSL Kütüphanesi</p>
+          <div class="q-loot"><span>8.4K star</span><span>60 shader</span></div>
+          <div class="q-foot"><span class="status live">AKTİF</span><span class="q-xp">+3000 XP</span></div>
+        </div>
+      </article>
+
+      <article class="quest" data-cat="web" data-q="q6" data-rarity="rare" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ege Zeytin görev detayını aç">
+        <span class="ribbon">NADİR</span>
+        <div class="q-art">
+          <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs><linearGradient id="a6" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A1A12"/><stop offset="1" stop-color="#16321F"/></linearGradient></defs>
+            <rect width="400" height="260" fill="url(#a6)"/>
+            <g stroke="rgba(57,255,136,.25)" stroke-width="1"><path d="M0 200l200-100 200 100M0 230l200-100 200 100"/></g>
+            <path d="M200 96l58 30-58 30-58-30z" fill="#FFB020"/>
+            <path d="M142 126v34l58 30v-34z" fill="#C9821A"/>
+            <path d="M258 126v34l-58 30v-34z" fill="#8F5C12"/>
+            <circle cx="310" cy="70" r="22" fill="#39FF88" opacity=".85"/>
+            <path d="M96 210c30-40 60-60 96-72" fill="none" stroke="#39FF88" stroke-width="2.5"/>
+            <ellipse cx="120" cy="188" rx="18" ry="8" fill="#39FF88" transform="rotate(-28 120 188)"/>
+            <ellipse cx="156" cy="166" rx="18" ry="8" fill="#22E4FF" opacity=".8" transform="rotate(-24 156 166)"/>
+          </svg>
+          <span class="q-open">DETAYI AÇ ▸</span>
+        </div>
+        <div class="q-body">
+          <div class="q-meta"><span class="q-id">Q-006</span><span class="q-diff" aria-label="Zorluk 3/5">★★★☆☆</span></div>
+          <h3>EGE ZEYTİN</h3>
+          <p class="q-client">Headless E-ticaret + 3D</p>
+          <div class="q-loot"><span>+%68 sepet</span><span>−%23 iade</span></div>
+          <div class="q-foot"><span class="status done">TAMAMLANDI</span><span class="q-xp">+1200 XP</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BOSS RUSH ================= -->
+<section class="section" id="process" data-hue="process">
+  <i class="glow" style="--g:rgba(255,176,32,.12);bottom:-8%;right:-12%"></i>
+  <div class="container">
+    <div class="sec-head" data-reveal>
+      <p class="kicker">03 / BOSS RUSH</p>
+      <h2 class="h2">DÖRT AŞAMA, <em>TEK RUN.</em></h2>
+      <p class="lead">Her proje bir speedrun. Aşamalar sabit, checkpoint'ler haftalık, sürpriz final boss yok.</p>
+    </div>
+    <div class="rush">
+      <div class="rush-sticky" data-reveal>
+        <span class="stage-tag">AŞAMA</span>
+        <div class="stage-num" id="stageNum">01</div>
+        <div class="stage-name" id="stageName">TUTORIAL — KEŞİF</div>
+        <div class="hp"><i id="stageHp"></i></div>
+        <div class="hp-row"><span>BOSS HP</span><span id="stageHpText">100%</span></div>
+        <p class="rush-hint">↓ Kaydırdıkça boss erir</p>
+      </div>
+      <div class="stages" id="stageList">
+        <i class="stage-fill" id="stageFill" aria-hidden="true"></i>
+        <div class="stage" data-stage="0" data-reveal>
+          <span class="node"></span>
+          <div class="stage-card brk">
+            <span class="badge warn">TUTORIAL · 1–2. HAFTA</span>
+            <h3>KEŞİF & STRATEJİ</h3>
+            <p>Hedefi, oyuncuyu ve rakibi masaya yatırıyoruz. Rotayı birlikte çiziyoruz; bu aşamada sorulan her soru ileride kazanılan haftalar demek.</p>
+            <ul class="checks">
+              <li><svg class="ic" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Paydaş atölyesi & hedef netleştirme</li>
+              <li><svg class="ic" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Rakip ve pazar analizi</li>
+              <li><svg class="ic" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Sabit kapsam + yol haritası</li>
+            </ul>
+            <span class="drop">DROP: GDD v1.0</span>
+          </div>
+        </div>
+        <div class="stage" data-stage="1" data-reveal>
+          <span class="node"></span>
+          <div class="stage-card brk">
+            <span class="badge info">MID-BOSS · 3–5. HAFTA</span>
+            <h3>TASARIM & PROTOTİP</h3>
+            <p>Sanat yönünden oynanabilir prototipe. Game feel ve arayüz akışı, gerçek kullanıcıyla test edilmeden bir sonraki aşamaya geçilmez.</p>
+            <ul class="checks">
+              <li><svg class="ic" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Moodboard & sanat yönü</li>
+              <li><svg class="ic" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>UI kit + oynanabilir prototip</li>
+              <li><svg class="ic" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Kullanıcı testi & iterasyon</li>
+            </ul>
+            <span class="drop">DROP: Figma + Build 0.4</span>
+          </div>
+        </div>
+        <div class="stage" data-stage="2" data-reveal>
+          <span class="node"></span>
+          <div class="stage-card brk">
+            <span class="badge bad">BOSS · 4–8. HAFTA</span>
+            <h3>GELİŞTİRME & TEST</h3>
+            <p>Piksel hassasiyetinde, kare bütçesiyle kodluyoruz. Her sürüm gerçek cihazlarda, gerçek ağ koşullarında ölçülür.</p>
+            <ul class="checks">
+              <li><svg class="ic" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Temiz, ölçeklenebilir kod tabanı</li>
+              <li><svg class="ic" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>CMS / backend entegrasyonları</li>
+              <li><svg class="ic" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Performans + erişilebilirlik QA</li>
+            </ul>
+            <span class="drop">DROP: Release Candidate</span>
+          </div>
+        </div>
+        <div class="stage" data-stage="3" data-reveal>
+          <span class="node"></span>
+          <div class="stage-card brk">
+            <span class="badge ok">ENDGAME · SÜREKLİ</span>
+            <h3>LANS曼MAN & BÜYÜME</h3>
+            <p>Yayına almak ilk save dosyası. Analitik, A/B testleri ve aylık patch notlarıyla ürünü her ay bir öncekinden iyi hale getiriyoruz.</p>
+            <ul class="checks">
+              <li><svg class="ic" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Yayına alma & 7/24 izleme</li>
+              <li><svg class="ic" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Analitik & A/B testleri</li>
+              <li><svg class="ic" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Aylık büyüme raporu</li>
+            </ul>
+            <span class="drop">DROP: Sonsuz iterasyon</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TERMİNAL ================= -->
+<section class="section" id="terminal" data-hue="terminal">
+  <i class="glow" style="--g:rgba(57,255,136,.14);top:0;left:-10%"></i>
+  <div class="container">
+    <div class="sec-head" data-reveal>
+      <p class="kicker">04 / CANLI KONSOL</p>
+      <h2 class="h2">TERMİNALİ <em>DENE.</em></h2>
+      <p class="lead">Bu gerçek bir konsol. <code>help</code> yaz, ↑ ↓ ile geçmişi gez, <code>play</code> ile reflex testine gir.</p>
+    </div>
+
+    <div class="term brk" data-reveal>
+      <div class="term-bar">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="term-title">ziyaretci@lodos.dev — bash — 80×24</span>
+        <button class="term-clear" id="termClear">CLEAR</button>
+      </div>
+      <div class="term-body" id="termBody">
+        <div class="term-out" id="termOut" aria-live="polite"></div>
+        <form class="term-line" id="termForm" autocomplete="off">
+          <label class="term-prompt" for="termInput">ziyaretci@lodos:~$</label>
+          <input id="termInput" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Terminal komut girişi" placeholder="komut yaz ve Enter'a bas…">
+        </form>
+      </div>
+      <div class="term-chips" id="termChips">
+        <button data-cmd="help">help</button>
+        <button data-cmd="whoami">whoami</button>
+        <button data-cmd="quests">quests</button>
+        <button data-cmd="skills">skills</button>
+        <button data-cmd="stack">stack</button>
+        <button data-cmd="play">play</button>
+        <button data-cmd="theme magenta">theme magenta</button>
+        <button data-cmd="sound">sound</button>
+        <button data-cmd="clear">clear</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SKORLAR ================= -->
+<section class="section" id="reviews" data-hue="reviews">
+  <i class="glow" style="--g:rgba(77,163,255,.13);top:-6%;right:-10%"></i>
+  <div class="container">
+    <div class="sec-head" data-reveal>
+      <p class="kicker">05 / SKOR TABLOSU</p>
+      <h2 class="h2">PARTİ <em>ÜYELERİ.</em></h2>
+    </div>
+    <div class="rev" data-reveal>
+      <div class="rev-vp" id="revViewport" tabindex="0" aria-label="Müşteri yorumları karuseli">
+        <div class="rev-track" id="revTrack">
+          <div class="rev-slide">
+            <div class="rev-top"><span class="rank">#1</span><span class="score">5.0</span><span class="stars" aria-label="5 üzerinden 5">★★★★★</span></div>
+            <p class="rev-q">Siteyi yeniledikten üç ay sonra dönüşümümüz ikiye katlandı. Güzel tasarım yetmez; işe yarayan tasarım yaparlar. Her kararın arkasında veri vardı — bu güveni başka hiçbir ekipte bulamadık.</p>
+            <div class="rev-p"><span class="ava" style="--a:#22E4FF;--b:#4DA3FF">EK</span><div><strong>Elif Kaya</strong><small>Pazarlama Direktörü · Mavi Rota</small></div><span class="rev-badge">CO-OP · 8 HAFTA</span></div>
+          </div>
+          <div class="rev-slide">
+            <div class="rev-top"><span class="rank">#2</span><span class="score">5.0</span><span class="stars" aria-label="5 üzerinden 5">★★★★★</span></div>
+            <p class="rev-q">Prototipi üç haftada oynanabilir hale getirdiler. Game feel üzerine konuştuğumuz her seansta oyunu gözle görülür şekilde iyileştirdiler. Steam sayfamız ilk hafta 40 bin istek listesine ulaştı.</p>
+            <div class="rev-p"><span class="ava" style="--a:#FF2E88;--b:#A855F7">MD</span><div><strong>Mert Demir</strong><small>Kurucu · Void Protocol</small></div><span class="rev-badge">RAID · 14 HAFTA</span></div>
+          </div>
+          <div class="rev-slide">
+            <div class="rev-top"><span class="rank">#3</span><span class="score">5.0</span><span class="stars" aria-label="5 üzerinden 5">★★★★★</span></div>
+            <p class="rev-q">Karmaşık bir finans ürününü sadeleştirmek kolay değil. Design system tesliminden sonra ürün ekibimiz iki kat hızlandı, destek talepleri gözle görülür azaldı. Yatırımın karşılığını ilk çeyrekte aldık.</p>
+            <div class="rev-p"><span class="ava" style="--a:#39FF88;--b:#22E4FF">ZA</span><div><strong>Zeynep Arslan</strong><small>Ürün Lideri · Anadolu Finans</small></div><span class="rev-badge">GUILD · 6 AY</span></div>
+          </div>
+          <div class="rev-slide">
+            <div class="rev-top"><span class="rank">#4</span><span class="score">4.9</span><span class="stars" aria-label="5 üzerinden 4.9">★★★★★</span></div>
+            <p class="rev-q">Üç ajansla çalıştık; farkı ilk haftada gördük. Soru sormayı seven, "neden"i kovalayan bir ekip. 3D ürün görüntüleyici yayına girdiği ay ciro rekoru kırdık — tesadüf olduğuna inanmıyoruz.</p>
+            <div class="rev-p"><span class="ava" style="--a:#FFB020;--b:#FF2E88">CY</span><div><strong>Can Yılmaz</strong><small>Genel Müdür · Ege Zeytin</small></div><span class="rev-badge">CO-OP · 6 HAFTA</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="rev-ctrl">
+        <button class="icon-btn" id="revPrev" aria-label="Önceki yorum"><svg class="ic" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button class="icon-btn" id="revNext" aria-label="Sonraki yorum"><svg class="ic" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+        <div class="rev-dots" id="revDots"></div>
+        <span class="rev-count" id="revCount">1 / 4</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAKETLER ================= -->
+<section class="section" id="pricing" data-hue="pricing">
+  <i class="glow" style="--g:rgba(255,176,32,.12);top:0;right:-10%"></i>
+  <div class="container">
+    <div class="sec-head center" data-reveal>
+      <p class="kicker">06 / LOADOUT SEÇ</p>
+      <h2 class="h2">ŞEFFAF FİYAT, <em>SÜRPRİZSİZ TESLİM.</em></h2>
+      <p class="lead">Kapsam baştan sabitlenir, fiyat asla şişmez. İlk keşif görüşmesi her zaman ücretsiz.</p>
+      <div class="bill" role="group" aria-label="Fiyatlandırma modu">
+        <button class="bill-btn active" data-mode="project" aria-pressed="true">PROJE BAZLI</button>
+        <button class="bill-btn" data-mode="monthly" aria-pressed="false">AYLIK ABONELİK</button>
+      </div>
+    </div>
+    <div class="prices" data-stagger>
+      <article class="price brk">
+        <span class="p-tier">TIER I</span>
+        <h3>SOLO SPRINT</h3>
+        <small>Hızlı başlamak isteyenler için</small>
+        <div class="p-row"><span class="price-val" data-project="48000" data-monthly="18000">₺48.000</span><span class="price-per">/proje</span></div>
+        <ul class="feat">
+          <li><svg class="ic" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Tek sayfa / landing / prototip</li>
+          <li><svg class="ic" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Özgün sanat yönü</li>
+          <li><svg class="ic" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>2 revizyon turu</li>
+          <li><svg class="ic" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Mobil uyum + QA</li>
+          <li><svg class="ic" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>2–3 haftada teslim</li>
+          <li class="off"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>Dedike geliştirici</li>
+          <li class="off"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>Aylık büyüme raporu</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost btn-block" data-package="Solo Sprint">SOLO SEÇ</a>
+      </article>
+
+      <article class="price popular brk">
+        <span class="p-badge">EN ÇOK SEÇİLEN</span>
+        <span class="p-tier">TIER II</span>
+        <h3>CO-OP STUDIO</h3>
+        <small>Büyüyen ürünler için tam parti</small>
+        <div class="p-row"><span class="price-val" data-project="120000" data-monthly="42000">₺120.000</span><span class="price-per">/proje</span></div>
+        <ul class="feat">
+          <li><svg class="ic" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Çok sayfalı site / oyun / mağaza</li>
+          <li><svg class="ic" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Marka & UI kiti</li>
+          <li><svg class="ic" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Backend + entegrasyonlar</li>
+          <li><svg class="ic" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>3 revizyon turu</li>
+          <li><svg class="ic" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Temel SEO / mağaza optimizasyonu</li>
+          <li><svg class="ic" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>6–8 haftada teslim</li>
+          <li class="off"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>Dedike büyüme ekibi</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary btn-block" data-package="Co-op Studio">CO-OP KUR</a>
+      </article>
+
+      <article class="price brk">
+        <span class="p-tier">TIER III</span>
+        <h3>GUILD PARTNER</h3>
+        <small>Ürünü birlikte büyüten ekipler</small>
+        <div class="p-row"><span class="price-val" data-project="240000" data-monthly="78000">₺240.000</span><span class="price-per">/proje</span></div>
+        <ul class="feat">
+          <li><svg class="ic" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Sınırsız tasarım & geliştirme isteği</li>
+          <li><svg class="ic" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Dedike ürün ekibi</li>
+          <li><svg class="ic" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Aylık growth & A/B</li>
+          <li><svg class="ic" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Öncelikli destek (SLA)</li>
+          <li><svg class="ic" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Çeyreklik strateji atölyesi</li>
+          <li><svg class="ic" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Sürekli iterasyon</li>
+          <li><svg class="ic" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Tüm yetenek ağacı dahil</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost btn-block" data-package="Guild Partner">LONCA KUR</a>
+      </article>
+    </div>
+    <p class="bill-note" id="billNote">Tek seferlik sabit kapsam — %50 başlangıç, %50 teslimde. Fiyatlara KDV dahil değildir.</p>
+  </div>
+</section>
+
+<!-- ================= SSS ================= -->
+<section class="section" id="faq" data-hue="faq">
+  <div class="container">
+    <div class="sec-head center" data-reveal>
+      <p class="kicker">07 / PATCH NOTES</p>
+      <h2 class="h2">SIK SORULAN <em>SORULAR.</em></h2>
+    </div>
+    <div class="faq" data-stagger>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false"><span><em>v1.0</em>Bir proje ne kadar sürer?</span><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><div><p>Solo Sprint 2–3 haftada, kapsamlı site ve oyun projeleri 6–14 haftada teslim edilir. Takvim ilk görüşmede netleşir; haftalık oynanabilir build'lerle ilerleme her zaman görünür olur.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false"><span><em>v1.1</em>Kaynak kodu kimin oluyor?</span><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><div><p>Tamamı senin. Repo, varlıklar, tasarım dosyaları ve dokümantasyon teslimde devredilir. Vendor lock-in yok; ekibin isterse devralır, isterse biz devam ederiz.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false"><span><em>v1.2</em>Revizyon hakkı var mı?</span><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><div><p>Her pakete 2–3 tam revizyon turu dahildir. Prototip aşamasında kararları birlikte verdiğimiz için büyük sürprizler nadir olur; küçük dokunuşlar sürecin doğal parçasıdır.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false"><span><em>v1.3</em>Hangi motor ve stack'le çalışıyorsunuz?</span><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><div><p>Oyun tarafında Unity ve Godot 4; web tarafında TypeScript, Next.js ve Astro; gerçek zamanlı grafikte WebGL/GLSL ve Three.js; backend'de Node, Rust ve Postgres. Projeye göre en uygununu birlikte seçeriz.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false"><span><em>v1.4</em>Lansmandan sonra destek?</span><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><div><p>Tüm projelerde 30 gün ücretsiz hata desteği vardır. Sonrasında aylık bakım paketleri veya Guild Partner modeliyle sürekli geliştirme ortaklığı kurabiliriz.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= İLETİŞİM ================= -->
+<section class="section" id="contact" data-hue="contact">
+  <i class="glow" style="--g:rgba(34,228,255,.14);bottom:-14%;left:-10%"></i>
+  <div class="container">
+    <div class="sec-head" data-reveal>
+      <p class="kicker">08 / LOBİ</p>
+      <h2 class="h2">YENİ OYUN <em>KUR.</em></h2>
+    </div>
+    <div class="contact">
+      <div class="c-info" data-reveal>
+        <span class="avail"><i class="led"></i> 2027 Q1 İÇİN 2 SLOT AÇIK</span>
+        <a class="big-mail" href="mailto:merhaba@lodos.dev">merhaba@lodos.dev</a>
+        <ul class="c-rows">
+          <li><span class="c-ic" style="--sc:#39FF88"><svg class="ic" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><div><strong>+90 (212) 345 67 89</strong>Hafta içi 09.00–18.00</div></li>
+          <li><span class="c-ic" style="--sc:#FF2E88"><svg class="ic" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span><div><strong>Kemankeş Mah. No:31, Karaköy</strong>İstanbul, Türkiye</div></li>
+          <li><span class="c-ic" style="--sc:#FFB020"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span><div><strong>Ortalama yanıt: 4 saat</strong>İlk keşif görüşmesi ücretsiz</div></li>
+        </ul>
+        <div class="socials">
+          <a class="soc" href="https://github.com/lodosdev" target="_blank" rel="noopener" aria-label="GitHub"><svg class="ic" viewBox="0 0 24 24"><path d="M9 19c-4 1.5-4-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+          <a class="soc" href="https://discord.gg/lodosdev" target="_blank" rel="noopener" aria-label="Discord"><svg class="ic" viewBox="0 0 24 24"><path d="M8 12h.01M16 12h.01"/><path d="M7 6c3-1 7-1 10 0l3 12c-2 1.5-4 2-5 2l-1-2M7 6L4 18c2 1.5 4 2 5 2l1-2"/></svg></a>
+          <a class="soc" href="https://lodosdev.itch.io" target="_blank" rel="noopener" aria-label="itch.io"><svg class="ic" viewBox="0 0 24 24"><path d="M3 8l2-4h14l2 4v3a2 2 0 0 1-4 0 2 2 0 0 1-4 0 2 2 0 0 1-4 0 2 2 0 0 1-4 0z"/><path d="M5 12v8h14v-8M10 20v-5h4v5"/></svg></a>
+          <a class="soc" href="https://x.com/lodosdev" target="_blank" rel="noopener" aria-label="X"><svg class="ic" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></svg></a>
+        </div>
+      </div>
+
+      <div class="form-card brk" data-reveal style="--d:.1s">
+        <form id="contactForm" class="form-grid" novalidate>
+          <div class="field"><label for="fName">TAKMA AD <b>*</b></label><input id="fName" type="text" placeholder="player_one" autocomplete="name"><span class="err"></span></div>
+          <div class="field"><label for="fEmail">E-POSTA <b>*</b></label><input id="fEmail" type="email" placeholder="sen@guild.com" autocomplete="email"><span class="err"></span></div>
+          <div class="field"><label for="fCompany">GUILD / FİRMA</label><input id="fCompany" type="text" placeholder="Stüdyo A.Ş." autocomplete="organization"><span class="err"></span></div>
+          <div class="field"><label for="fType">GÖREV TÜRÜ</label>
+            <select id="fType"><option value="diger">Diğer / Karma</option><option value="oyun">Oyun Geliştirme</option><option value="web">Web / Ürün</option><option value="mobil">Mobil Uygulama</option><option value="arge">3D / AR-GE</option></select><span class="err"></span></div>
+          <div class="field"><label for="fPackage">LOADOUT</label>
+            <select id="fPackage"><option>Belirsiz</option><option>Solo Sprint</option><option>Co-op Studio</option><option>Guild Partner</option></select><span class="err"></span></div>
+          <div class="field"><label for="fBudget">LOOT BÜTÇESİ</label>
+            <select id="fBudget"><option>Henüz belirsiz</option><option>₺25K – ₺50K</option><option>₺50K – ₺150K</option><option>₺150K+</option></select><span class="err"></span></div>
+          <div class="field full"><label for="fMessage">GÖREV TANIMI <b>*</b></label><textarea id="fMessage" rows="4" placeholder="Ne inşa etmek istiyorsun? Hedefin, takvimin ve platformun ne?"></textarea><span class="err"></span></div>
+          <div class="form-foot">
+            <small>⚡ Ortalama yanıt: <b>4 saat</b></small>
+            <button type="submit" class="btn btn-primary" id="submitBtn"><span class="btn-label">OTURUMU BAŞLAT</span><svg class="ic" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
+          </div>
+        </form>
+        <div class="form-ok" id="formSuccess" hidden>
+          <div class="ok-mark">
+            <svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="25"/><path d="M17 29l8 8 15-16"/></svg>
+            <i style="--sx:-46px;--sy:-30px;--c:#39FF88"></i><i style="--sx:44px;--sy:-38px;--c:#FFB020"></i><i style="--sx:-52px;--sy:22px;--c:#FF2E88"></i><i style="--sx:50px;--sy:26px;--c:#22E4FF"></i><i style="--sx:0px;--sy:-56px;--c:#A855F7"></i>
+          </div>
+          <h3>OTURUM AÇILDI, <span id="successName">player</span>!</h3>
+          <p>24 saat içinde dönüyoruz — çoğu zaman çok daha hızlı. Bu arada kahveni hazırla, iyi bir ilk görüşme olacak.</p>
+          <div class="ok-chips" id="successChips"></div>
+          <button class="btn btn-ghost" id="resetForm">YENİ OTURUM</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer id="siteFooter">
+  <div class="container">
+    <div class="foot-word" data-parallax="0.04" aria-hidden="true">LODOS.DEV</div>
+    <div class="foot-grid">
+      <div>
+        <span class="logo-txt big">LODOS<b>.DEV</b></span>
+        <p class="f-desc">İstanbul'dan esen bağımsız oyun ve yazılım stüdyosu. Kod yazar, dünya kurar.</p>
+        <p class="f-mono">STATUS: <span class="ok">ONLINE</span> · BUILD 2026.12.02</p>
+      </div>
+      <div class="f-links"><h4>ÜS</h4><a href="#skills">Yetenek Ağacı</a><a href="#quests">Görevler</a><a href="#process">Boss Rush</a><a href="#terminal">Terminal</a></div>
+      <div class="f-links"><h4>BAĞLANTI</h4><a href="mailto:merhaba@lodos.dev">merhaba@lodos.dev</a><a href="tel:+902123456789">+90 (212) 345 67 89</a><a href="#faq">SSS</a><a href="#contact">Yeni Oyun</a></div>
+      <div id="newsWrap">
+        <h4>PATCH NOTES</h4>
+        <p class="f-desc">Ayda bir: yeni build'ler, shader denemeleri ve öğrendiklerimiz. Spam yok.</p>
+        <form class="news" id="newsForm" novalidate>
+          <input type="email" id="newsEmail" placeholder="E-posta adresin" aria-label="Bülten e-posta adresi">
+          <button type="submit" aria-label="Abone ol"><svg class="ic" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
+        </form>
+        <p class="f-note">Tek tıkla çıkabilirsin.</p>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© <span id="year">2026</span> LODOS.DEV — Tüm hakları saklıdır.</span>
+      <span class="f-mono">İSTANBUL ◆ 41.02°N 28.97°E ◆ <span class="hint">↑↑↓↓←→←→BA</span></span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Yukarı dön"><svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<!-- ================= GÖREV MODALI ================= -->
+<div class="modal" id="questModal" role="dialog" aria-modal="true" aria-labelledby="qmTitle" hidden>
+  <div class="modal-scrim" data-qclose></div>
+  <div class="modal-card">
+    <button class="icon-btn modal-x" data-qclose aria-label="Kapat"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="qm-art" id="qmArt" aria-hidden="true"></div>
+    <div class="qm-body">
+      <div class="qm-top"><span class="ribbon static" id="qmRarity">EFSANEVİ</span><span class="q-id" id="qmId">Q-001</span></div>
+      <h3 id="qmTitle"></h3>
+      <p id="qmDesc"></p>
+      <div class="qm-cols">
+        <div><h4>HEDEFLER</h4><ul class="checks" id="qmObjectives"></ul></div>
+        <div><h4>LOOT</h4><div class="qm-loot" id="qmLoot"></div></div>
+      </div>
+      <div class="tags" id="qmStack"></div>
+      <div class="qm-foot"><span class="q-id" id="qmMeta"></span><button class="btn btn-primary" id="qmCta">GÖREVİ KABUL ET</button></div>
+    </div>
+  </div>
+</div>
+
+<script src="js/core.js" defer></script>
+<script src="js/audio.js" defer></script>
+<script src="js/hud.js" defer></script>
+<script src="js/fx.js" defer></script>
+<script src="js/nav.js" defer></script>
+<script src="js/ui.js" defer></script>
+<script src="js/quests.js" defer></script>
+<script src="js/terminal.js" defer></script>
+<script src="js/form.js" defer></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>
