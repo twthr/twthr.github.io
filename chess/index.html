@@ -1,491 +1,334 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pro Satranç | Lichess Entegrasyonlu</title>
-    <!-- Chessboard.js & Chess.js CSS/JS -->
-    <link rel="stylesheet" href="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-dark: #0f172a;
-            --card-bg: #1e293b;
-            --accent: #3b82f6;
-            --accent-hover: #2563eb;
-            --lichess-green: #629924;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
-            padding: 15px;
-        }
-        header {
-            width: 100%;
-            max-width: 900px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px 20px;
-            background: var(--card-bg);
-            border-radius: 16px;
-            margin-bottom: 20px;
-            border: 1px solid #334155;
-        }
-        .logo { font-weight: 700; font-size: 1.2rem; display: flex; align-items: center; gap: 8px; }
-        .btn {
-            padding: 10px 18px;
-            border-radius: 10px;
-            border: none;
-            font-weight: 600;
-            cursor: pointer;
-            transition: 0.2s;
-            font-size: 0.9rem;
-            color: white;
-        }
-        .btn-lichess { background-color: var(--lichess-green); }
-        .btn-lichess:hover { opacity: 0.9; }
-        .btn-primary { background-color: var(--accent); }
-        .btn-primary:hover { background-color: var(--accent-hover); }
-        .btn-danger { background-color: #ef4444; }
-        
-        .main-container {
-            display: grid;
-            grid-template-columns: 1fr 340px;
-            gap: 20px;
-            width: 100%;
-            max-width: 900px;
-        }
-        @media (max-width: 768px) {
-            .main-container { grid-template-columns: 1fr; }
-        }
-        .board-wrapper {
-            background: var(--card-bg);
-            padding: 15px;
-            border-radius: 16px;
-            border: 1px solid #334155;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        #myBoard { width: 100%; max-width: 480px; }
-        .player-bar {
-            width: 100%;
-            max-width: 480px;
-            display: flex;
-            justify-content: space-between;
-            padding: 10px 5px;
-            font-weight: 600;
-            font-size: 0.95rem;
-        }
-        .panel {
-            background: var(--card-bg);
-            padding: 20px;
-            border-radius: 16px;
-            border: 1px solid #334155;
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-        .status-box {
-            background: #0f172a;
-            padding: 12px;
-            border-radius: 10px;
-            font-size: 0.9rem;
-            border-left: 4px solid var(--accent);
-        }
-        .pgn-box {
-            background: #0f172a;
-            padding: 12px;
-            border-radius: 10px;
-            height: 180px;
-            overflow-y: auto;
-            font-family: monospace;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            line-height: 1.5;
-        }
-        .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-        select {
-            padding: 10px;
-            border-radius: 10px;
-            background: #0f172a;
-            color: white;
-            border: 1px solid #334155;
-            font-family: inherit;
-        }
-        .badge {
-            background: #334155;
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0C1B17">
+<meta name="description" content="HAMLE — tüm kuralları geçerli profesyonel satranç. Bilgisayar, iki oyuncu ve yüz yüze mod.">
+<title>HAMLE — Profesyonel Satranç Stüdyosu</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="20" fill="%230C1B17"/><path d="M30,80 C31,70 35,63 41,58 C34,58 28,54 26,48 C25,45 26,42 29,40 L33,36 C35,30 38,24 44,20 L46,12 L51,17 C53,16 56,16 58,17 L63,11 L65,19 C72,23 77,31 78,41 C79,55 76,68 73,80 Z" fill="%23E4B04A"/></svg>'>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<div class="bg" aria-hidden="true"></div>
+<div class="bg-board" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
 
-<header>
-    <div class="logo">♟️ ProChess Arena</div>
-    <div id="authArea">
-        <button class="btn btn-lichess" onclick="loginWithLichess()">Lichess ile Giriş Yap</button>
-    </div>
+<!-- ======= SVG TANIMLARI ======= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <linearGradient id="gW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF6"/><stop offset=".55" stop-color="#F4E7C8"/><stop offset="1" stop-color="#E2CDA2"/></linearGradient>
+  <linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5C534A"/><stop offset=".5" stop-color="#38312B"/><stop offset="1" stop-color="#211C18"/></linearGradient>
+  <linearGradient id="gG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2CE7B"/><stop offset="1" stop-color="#C89238"/></linearGradient>
+  <marker id="ahG" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E4B04A"/></marker>
+  <marker id="ahE" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3FA37C"/></marker>
+
+  <symbol id="pc-p" viewBox="0 0 100 100"><g stroke="var(--ps)" stroke-width="2.5" stroke-linejoin="round" fill="var(--pf)">
+    <circle cx="50" cy="32" r="12"/><path d="M40,44 C40,49 37,52 33,54 L67,54 C63,52 60,49 60,44 Z"/>
+    <path d="M44,54 C44,64 39,71 33,80 L67,80 C61,71 56,64 56,54 Z"/>
+    <rect x="26" y="80" width="48" height="6" rx="2"/><rect x="20" y="86" width="60" height="6" rx="2.5"/></g></symbol>
+  <symbol id="pc-r" viewBox="0 0 100 100"><g stroke="var(--ps)" stroke-width="2.5" stroke-linejoin="round" fill="var(--pf)">
+    <path d="M29,20 H39 V27 H45 V20 H55 V27 H61 V20 H71 V34 L65,40 V66 L70,80 H30 L35,66 V40 L29,34 Z"/>
+    <rect x="26" y="80" width="48" height="6" rx="2"/><rect x="20" y="86" width="60" height="6" rx="2.5"/></g>
+    <g stroke="var(--ps)" stroke-width="2" fill="none" opacity=".6"><path d="M35,40 H65"/><path d="M35,66 H65"/></g></symbol>
+  <symbol id="pc-n" viewBox="0 0 100 100"><g stroke="var(--ps)" stroke-width="2.5" stroke-linejoin="round" fill="var(--pf)">
+    <path d="M30,80 C31,70 35,63 41,58 C34,58 28,54 26,48 C25,45 26,42 29,40 L33,36 C35,30 38,24 44,20 L46,12 L51,17 C53,16 56,16 58,17 L63,11 L65,19 C72,23 77,31 78,41 C79,55 76,68 73,80 Z"/>
+    <rect x="24" y="80" width="52" height="6" rx="2"/><rect x="20" y="86" width="60" height="6" rx="2.5"/></g>
+    <circle cx="41" cy="33" r="2.3" fill="var(--ps)"/><circle cx="29.5" cy="44" r="1.5" fill="var(--ps)"/>
+    <g stroke="var(--ps)" fill="none" stroke-linecap="round"><path d="M27,47 C29,48.4 31,48.4 33,47" stroke-width="2"/><path d="M60,22 C68,30 71,42 69,56" stroke-width="2" opacity=".55"/></g></symbol>
+  <symbol id="pc-b" viewBox="0 0 100 100"><g stroke="var(--ps)" stroke-width="2.5" stroke-linejoin="round" fill="var(--pf)">
+    <circle cx="50" cy="15" r="4.5"/>
+    <path d="M50,21 C59,27 65,35 65,44 C65,52 58,57 50,57 C42,57 35,52 35,44 C35,35 41,27 50,21 Z"/>
+    <ellipse cx="50" cy="60" rx="13" ry="3.5"/><path d="M43,63 C43,69 39,74 34,80 L66,80 C61,74 57,69 57,63 Z"/>
+    <rect x="26" y="80" width="48" height="6" rx="2"/><rect x="20" y="86" width="60" height="6" rx="2.5"/></g>
+    <path d="M46,32 L58,45" stroke="var(--ps)" stroke-width="3" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="pc-q" viewBox="0 0 100 100"><g stroke="var(--ps)" stroke-width="2.5" stroke-linejoin="round" fill="var(--pf)">
+    <circle cx="27" cy="20" r="3"/><circle cx="38" cy="14" r="3"/><circle cx="50" cy="11" r="3"/><circle cx="62" cy="14" r="3"/><circle cx="73" cy="20" r="3"/>
+    <path d="M30,50 L27,23 L36,35 L38,17 L46,33 L50,14 L54,33 L62,17 L64,35 L73,23 L70,50 Z"/>
+    <rect x="29" y="50" width="42" height="6" rx="2"/><path d="M33,56 C33,64 29,71 25,80 L75,80 C71,71 67,64 67,56 Z"/>
+    <rect x="24" y="80" width="52" height="6" rx="2"/><rect x="20" y="86" width="60" height="6" rx="2.5"/></g>
+    <path d="M32,68 H68" stroke="var(--ps)" stroke-width="2" opacity=".55" fill="none"/></symbol>
+  <symbol id="pc-k" viewBox="0 0 100 100"><g stroke="var(--ps)" stroke-width="2.5" stroke-linejoin="round" fill="var(--pf)">
+    <rect x="47" y="7" width="6" height="15" rx="1.5"/><rect x="42.5" y="11.5" width="15" height="6" rx="1.5"/>
+    <path d="M35,80 C30,68 30,59 36,52 C29,48 27,41 31,36 C35,31 43,31 48,35 C48,31 49,27 50,25 C51,27 52,31 52,35 C57,31 65,31 69,36 C73,41 71,48 64,52 C70,59 70,68 65,80 Z"/>
+    <rect x="24" y="80" width="52" height="6" rx="2"/><rect x="20" y="86" width="60" height="6" rx="2.5"/></g>
+    <g stroke="var(--ps)" stroke-width="2" fill="none" opacity=".6"><path d="M36,52 C43,56 57,56 64,52"/><path d="M34,66 C43,70 57,70 66,66"/></g></symbol>
+
+  <symbol id="i-sound" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9.4 9.4 0 0 1 0 13"/></g></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor" stroke="none"/><path d="M16 9l6 6M22 9l-6 6"/></g></symbol>
+  <symbol id="i-flip" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v13M7 4 3.5 7.5M7 4l3.5 3.5"/><path d="M17 20V7M17 20l3.5-3.5M17 20l-3.5-3.5"/></g></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h10a6 6 0 0 1 0 12h-3"/><path d="M4 9l4-4M4 9l4 4"/></g></symbol>
+  <symbol id="i-hint" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 1 3.6 10.8c-.7.55-1.1 1.3-1.3 2.2h-4.6c-.2-.9-.6-1.65-1.3-2.2A6 6 0 0 1 12 3z"/></g></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4c4-2.4 8 2.4 14 0v9c-6 2.4-10-2.4-14 0" fill="currentColor" fill-opacity=".2"/></g></symbol>
+  <symbol id="i-draw" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 10h8M8 14h8"/></g></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11M12 14l-4-4M12 14l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></g></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></g></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M12 4 8 8M12 4l4 4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></g></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20z"/><path d="M12 9.5v4.5"/><circle cx="12" cy="17" r=".5" fill="currentColor"/></g></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.5" r=".5" fill="currentColor"/></g></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></g></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></g></symbol>
+  <symbol id="i-chev-d" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-first" viewBox="0 0 24 24"><g fill="currentColor"><path d="M6 5h2.4v14H6z"/><path d="M19 5v14l-9-7z"/></g></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M16 5v14l-9-7z" fill="currentColor"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M8 5v14l9-7z" fill="currentColor"/></symbol>
+  <symbol id="i-last" viewBox="0 0 24 24"><g fill="currentColor"><path d="M15.6 5H18v14h-2.4z"/><path d="M5 5v14l9-7z"/></g></symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-1.6 10H4.6z" fill="currentColor"/><rect x="4.6" y="19" width="14.8" height="2" rx="1" fill="currentColor"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></g></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></symbol>
+  <symbol id="i-dice" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/></g><g fill="currentColor"><circle cx="8.4" cy="8.4" r="1.6"/><circle cx="15.6" cy="8.4" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="8.4" cy="15.6" r="1.6"/><circle cx="15.6" cy="15.6" r="1.6"/></g></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 7V3.5"/><circle cx="12" cy="3" r="1" fill="currentColor"/></g><g fill="currentColor"><circle cx="9" cy="12.5" r="1.6"/><circle cx="15" cy="12.5" r="1.6"/><path d="M8.5 16h7v1.5h-7z"/></g></symbol>
+  <symbol id="i-face" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l7-5 7 5"/><path d="M5 16l7 5 7-5"/><path d="M4 12h16"/></g></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="currentColor"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8"/><path d="M17 8l4 4-4 4M21 12H10"/></g></symbol>
+  <symbol id="i-castle" viewBox="0 0 24 24"><path d="M5 21V8l-1-1V3h3v2h3V3h4v2h3V3h3v4l-1 1v13z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 21v-5a2 2 0 0 1 4 0v5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-pawnup" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="15" r="3.4"/><path d="M5 21c.8-2 2.3-2.8 4-2.8s3.2.8 4 2.8"/><path d="M17 12V3M17 3l-3.2 3.2M17 3l3.2 3.2"/></g></symbol>
+  <symbol id="i-mate" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M10 4h4"/><path d="M8 22c-2-5-2-8 1-10-2.5-1.5-2.5-5 0-6 1.5-.6 3 0 3 1 0-1 1.5-1.6 3-1 2.5 1 2.5 4.5 0 6 3 2 3 5 1 10z"/><path d="M3 3l18 18" stroke-width="2.4"/></g></symbol>
+  <symbol id="i-half" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></g></symbol>
+</defs>
+</svg>
+
+<!-- ======= NAV ======= -->
+<header class="nav" id="nav">
+  <a class="brand" href="#oyun">
+    <span class="brand-mark"><svg style="--pf:url(#gG);--ps:#2A1F0E"><use href="#pc-n"/></svg></span>
+    <span><span class="brand-name">HAMLE</span><div class="brand-sub">Satranç Stüdyosu</div></span>
+  </a>
+  <nav class="nav-links" aria-label="Bölümler">
+    <a class="nav-link active" href="#oyun" data-sec="oyun">Oyun</a>
+    <a class="nav-link" href="#kurallar" data-sec="kurallar">Kurallar</a>
+  </nav>
+  <div class="nav-right">
+    <button class="icon-btn on" id="btnSound" aria-label="Sesi kapat" aria-pressed="true" title="Ses (M)"><svg><use href="#i-sound"/></svg></button>
+    <div id="authArea"></div>
+  </div>
 </header>
+<div class="profile-menu" id="profileMenu" role="menu"></div>
 
-<div class="main-container">
-    <!-- Sol Taraf: Satranç Tahtası -->
-    <div class="board-wrapper">
-        <div class="player-bar">
-            <span id="topPlayer">Rakip / Yapay Zeka</span>
-            <span class="badge" id="topStatus">Bekleniyor</span>
-        </div>
-        <div id="myBoard"></div>
-        <div class="player-bar">
-            <span id="bottomPlayer">Sen (Misafir)</span>
-            <span class="badge" id="bottomStatus">Hazır</span>
-        </div>
+<main id="oyun" style="scroll-margin-top:calc(var(--navh) + 8px)">
+<div class="arena">
+
+  <!-- ======= KURULUM ======= -->
+  <aside class="panel rail-setup" aria-label="Yeni oyun kurulumu">
+    <div class="p-head"><svg><use href="#i-play"/></svg>Yeni Oyun</div>
+    <div class="field">
+      <div class="field-label">Mod</div>
+      <div class="seg" id="segMode">
+        <button data-mode="ai" class="active"><svg><use href="#i-bot"/></svg>Bilgisayar</button>
+        <button data-mode="pvp"><svg><use href="#i-user"/></svg>İki Oyuncu</button>
+        <button data-mode="face"><svg><use href="#i-face"/></svg>Yüz Yüze</button>
+      </div>
+    </div>
+    <div class="field" id="fldDiff">
+      <div class="field-label">Motor Seviyesi</div>
+      <select class="sel" id="selDiff" aria-label="Motor seviyesi">
+        <option value="0">Kolay — yeni başlayanlar</option>
+        <option value="1" selected>Orta — kulüp oyuncusu</option>
+        <option value="2">Zor — turnuva oyuncusu</option>
+        <option value="3">En Zor — derin arama</option>
+      </select>
+    </div>
+    <div class="field" id="fldSide">
+      <div class="field-label">Tarafın</div>
+      <div class="seg" id="segSide">
+        <button data-side="w" class="active"><span class="mini-piece w"><svg><use href="#pc-k"/></svg></span>Beyaz</button>
+        <button data-side="b"><span class="mini-piece b"><svg><use href="#pc-k"/></svg></span>Siyah</button>
+        <button data-side="r" aria-label="Rastgele taraf"><svg><use href="#i-dice"/></svg></button>
+      </div>
+    </div>
+    <div class="field setup-full">
+      <div class="field-label"><svg style="width:13px;height:13px"><use href="#i-clock"/></svg>Süre</div>
+      <div class="tc-grid" id="tcGrid"></div>
+    </div>
+    <div class="field">
+      <div class="field-label">Tahta Teması</div>
+      <div class="theme-row" id="themeRow">
+        <button class="theme-dot active" data-theme="ceviz" style="background:linear-gradient(135deg,#F0D9B5 50%,#B58863 50%)" aria-label="Ceviz teması"></button>
+        <button class="theme-dot" data-theme="turnuva" style="background:linear-gradient(135deg,#EDE9D3 50%,#4E7B57 50%)" aria-label="Turnuva teması"></button>
+        <button class="theme-dot" data-theme="gece" style="background:linear-gradient(135deg,#D7DEE8 50%,#64789B 50%)" aria-label="Gece teması"></button>
+        <span class="theme-name" id="themeName">Ceviz</span>
+      </div>
+    </div>
+    <div class="field">
+      <div class="tg-row"><span class="tg-label">Koordinatlar</span><span class="tg"><input type="checkbox" id="tgCoords" checked><span class="tg-track"></span><span class="tg-thumb"></span></span></div>
+      <div class="tg-row"><span class="tg-label">Değerlendirme çubuğu</span><span class="tg"><input type="checkbox" id="tgEval" checked><span class="tg-track"></span><span class="tg-thumb"></span></span></div>
+      <div class="tg-row" id="rowAutoFlip" hidden><span class="tg-label">Her hamlede tahtayı çevir</span><span class="tg"><input type="checkbox" id="tgAutoFlip"><span class="tg-track"></span><span class="tg-thumb"></span></span></div>
+    </div>
+    <div class="setup-note setup-full" id="setupNote">Mod, taraf ve süre yeni oyunda geçerli olur; tema ve seviye anında uygulanır.</div>
+    <div class="setup-full"><button class="btn btn-gold" id="btnStart"><svg><use href="#i-play"/></svg><span>Oyunu Başlat</span></button></div>
+    <div class="p-div"></div>
+    <div class="setup-full" id="lichessCard"></div>
+  </aside>
+
+  <!-- ======= MASA ======= -->
+  <section class="stage" aria-label="Satranç tahtası">
+    <div class="pcard" id="cardTop">
+      <span class="avatar dark" data-r="avatar"></span>
+      <div class="pcard-info">
+        <div class="pcard-name" data-r="name"></div>
+        <div class="pcard-sub"><span class="pcard-role" data-r="role"></span><span class="tray" data-r="tray"></span><span class="mat-diff" data-r="mat"></span></div>
+      </div>
+      <div class="clock" data-r="clock"><span data-r="time">10:00</span><span class="clock-bar" data-r="bar"></span></div>
     </div>
 
-    <!-- Sağ Taraf: Kontrol Paneli -->
-    <div class="panel">
-        <h3>Oyun Kontrolü</h3>
-        <div class="status-box" id="gameStatus">Durum: Yerel modda oynanıyor. Lichess'e bağlanarak gerçek rakiplerle oynayabilirsin.</div>
-
-        <label style="font-size: 0.85rem; color: var(--text-muted);">Oyun Modu / Süre:</label>
-        <select id="timeControl">
-            <option value="local">Yerel / Yapay Zekaya Karşı (Pratik)</option>
-            <option value="10+0">Lichess Online: 10+0 Rapid</option>
-            <option value="5+3">Lichess Online: 5+3 Blitz</option>
-            <option value="3+2">Lichess Online: 3+2 Blitz</option>
-            <option value="15+10">Lichess Online: 15+10 Rapid</option>
-        </select>
-
-        <div class="controls">
-            <button class="btn btn-primary" id="startBtn" onclick="startGame()">Oyunu Başlat</button>
-            <button class="btn btn-danger" onclick="resignGame()">Terk Et / Sıfırla</button>
+    <div class="board-zone" id="boardZone">
+      <div class="eval-wrap" id="evalWrap" aria-hidden="true">
+        <div class="eval-track" id="evalTrack"><div class="eval-fill" id="evalFill"></div></div>
+        <div class="eval-label" id="evalLabel">0.0</div>
+      </div>
+      <div class="board-frame" id="boardFrame" aria-label="Tahta: taşları tıklayarak veya sürükleyerek oyna; sağ tık ile ok çiz">
+        <div class="board-inner" id="boardInner">
+          <div class="cells" id="cells"></div>
+          <div class="pieces" id="pieces"></div>
+          <svg class="ann-svg" id="annSvg" viewBox="0 0 800 800"></svg>
+          <div class="board-sheen"></div>
         </div>
-
-        <h4 style="font-size: 0.9rem; margin-top: 5px;">Hamle Geçmişi (PGN)</h4>
-        <div class="pgn-box" id="pgnDisplay">Henüz hamle yapılmadı...</div>
+      </div>
     </div>
+
+    <div class="pcard" id="cardBottom">
+      <span class="avatar" data-r="avatar"></span>
+      <div class="pcard-info">
+        <div class="pcard-name" data-r="name"></div>
+        <div class="pcard-sub"><span class="pcard-role" data-r="role"></span><span class="tray" data-r="tray"></span><span class="mat-diff" data-r="mat"></span></div>
+      </div>
+      <div class="clock" data-r="clock"><span data-r="time">10:00</span><span class="clock-bar" data-r="bar"></span></div>
+    </div>
+
+    <div class="toolbar">
+      <div class="tb-group" role="group" aria-label="Geçmiş gezinme">
+        <button class="tb-btn" id="btnFirst" title="Başlangıç (Home)" aria-label="Başlangıç"><svg><use href="#i-first"/></svg></button>
+        <button class="tb-btn" id="btnPrev" title="Önceki hamle (←)" aria-label="Önceki hamle"><svg><use href="#i-prev"/></svg></button>
+        <button class="tb-btn" id="btnNext" title="Sonraki hamle (→)" aria-label="Sonraki hamle"><svg><use href="#i-next"/></svg></button>
+        <button class="tb-btn" id="btnLast" title="Son konum (End)" aria-label="Son konum"><svg><use href="#i-last"/></svg></button>
+      </div>
+      <div class="tb-group" role="group" aria-label="Tahta araçları">
+        <button class="tb-btn" id="btnFlip" title="Tahtayı çevir (F)" aria-label="Tahtayı çevir"><svg><use href="#i-flip"/></svg></button>
+        <button class="tb-btn" id="btnHint" title="İpucu (H)" aria-label="İpucu"><svg><use href="#i-hint"/></svg></button>
+        <button class="tb-btn" id="btnUndo" title="Hamleyi geri al (Z)" aria-label="Hamleyi geri al"><svg><use href="#i-undo"/></svg></button>
+      </div>
+    </div>
+    <div class="status-line" id="statusLine"><span class="status-dot" id="statusDot"></span><span id="statusText">İlk hamleni yap</span><span class="status-sub" id="statusSub">Saat ilk hamleyle başlar</span></div>
+  </section>
+
+  <!-- ======= HAMLELER ======= -->
+  <aside class="panel rail-game" aria-label="Hamle listesi ve oyun eylemleri">
+    <div class="moves-head">
+      <span class="moves-title">Hamleler</span>
+      <span class="move-count" id="moveCount">0</span>
+      <button class="live-pill" id="btnLive" hidden>CANLI ●</button>
+      <span class="eval-chip" id="evalChip">0.0</span>
+    </div>
+    <div class="review-banner" id="reviewBanner"><svg style="width:15px;height:15px;flex:none"><use href="#i-info"/></svg><span id="reviewText">Geçmiş görüntüleniyor</span><button id="btnLive2">Canlıya dön</button></div>
+    <div class="moves-list" id="movesList" aria-label="Hamleler"></div>
+    <div class="game-actions">
+      <button class="btn btn-ghost" id="btnDraw"><svg><use href="#i-draw"/></svg>Beraberlik</button>
+      <button class="btn btn-danger" id="btnResign"><svg><use href="#i-flag"/></svg><span>Terk Et</span></button>
+    </div>
+    <div class="export-row">
+      <button class="btn btn-ghost" id="btnPGN" title="PGN olarak indir"><svg><use href="#i-download"/></svg>PGN</button>
+      <button class="btn btn-ghost" id="btnFENCopy" title="FEN'i kopyala"><svg><use href="#i-copy"/></svg>FEN</button>
+      <button class="btn btn-ghost" id="btnFENLoad" title="FEN'den konum yükle"><svg><use href="#i-upload"/></svg>Yükle</button>
+    </div>
+  </aside>
 </div>
 
-<!-- Gerekli Kütüphaneler (jQuery, Chess.js, Chessboard.js) -->
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
-<script src="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.js"></script>
+<!-- ======= KURALLAR ======= -->
+<section class="rules" id="kurallar">
+  <div class="rules-head">
+    <div class="rules-kicker">Eksiksiz Kural Motoru</div>
+    <h2 class="rules-title">Satrancın <em>tüm kuralları</em>, her hamlede denetlenir</h2>
+    <p class="rules-sub">HAMLE'nin motoru her hamleyi yasallık süzgecinden geçirir: şah tehdidi, açmazlar, rok koşulları, geçerken alma ve tüm beraberlik halleri otomatik işler.</p>
+  </div>
+  <div class="rules-grid">
+    <div class="rule-card"><div class="rule-icon"><svg><use href="#i-castle"/></svg></div><div class="rule-name">Rok · O-O / O-O-O</div><p class="rule-text">Şah ve kale <b>hiç oynamadıysa</b>, araları boşsa ve şah tehdit altındaki karelerden geçmiyorsa rok atabilirsin. Motor dört koşulun tamamını her seferinde denetler.</p></div>
+    <div class="rule-card"><div class="rule-icon"><svg><use href="#i-pawnup"/></svg></div><div class="rule-name">Geçerken Alma</div><p class="rule-text">Rakip piyon iki kare ilerlediyse, yanındaki piyonun onu <b>yalnızca bir sonraki hamlede</b> sanki tek kare gitmiş gibi alabilir. Fırsat kaçarsa hak düşer.</p></div>
+    <div class="rule-card"><div class="rule-icon"><svg><use href="#i-crown"/></svg></div><div class="rule-name">Piyon Terfisi</div><p class="rule-text">Son sıraya ulaşan piyon <b>vezir, kale, fil veya ata</b> dönüşür — vezir zorunlu değildir. Seçim penceresi açılır, iptal edersen hamle geri alınır.</p></div>
+    <div class="rule-card"><div class="rule-icon"><svg><use href="#i-mate"/></svg></div><div class="rule-name">Şah ve Mat</div><p class="rule-text">Şahın tehdit altındaysa kaçmalı, araya girmeli veya tehdit eden taşı almalısın. <b>Hiçbir yasal hamle kalmadıysa mat</b> — oyun anında biter, şah karesi kırmızı yanar.</p></div>
+    <div class="rule-card"><div class="rule-icon"><svg><use href="#i-half"/></svg></div><div class="rule-name">Pat & Beraberlik</div><p class="rule-text">Hamle yok ama şah tehdit altında değilse <b>pat</b>. 50 hamle kuralı, üçlü konum tekrarı, yetersiz materyal ve karşılıklı anlaşma da beraberlikle sonuçlanır.</p></div>
+    <div class="rule-card"><div class="rule-icon"><svg><use href="#i-face"/></svg></div><div class="rule-name">Yüz Yüze Mod</div><p class="rule-text">Cihazı masaya yatır, karşılıklı oyna: <b>üst oyuncunun taşları ters</b>, alt oyuncununkiler düz durur. Üst kart da ters çevrilir; tahtayı çevirmek oturma düzenini değiştirir.</p></div>
+  </div>
+  <div class="keys-strip">
+    <span class="key-chip"><kbd>←</kbd><kbd>→</kbd> Geçmiş</span>
+    <span class="key-chip"><kbd>F</kbd> Çevir</span>
+    <span class="key-chip"><kbd>Z</kbd> Geri al</span>
+    <span class="key-chip"><kbd>H</kbd> İpucu</span>
+    <span class="key-chip"><kbd>M</kbd> Ses</span>
+    <span class="key-chip"><kbd>Sağ tık</kbd> Ok / halka çiz</span>
+  </div>
+</section>
 
-<script>
-    // --- TEMEL DEĞİŞKENLER ---
-    let board = null;
-    let game = new Chess();
-    let lichessToken = localStorage.getItem('lichess_token') || null;
-    let lichessUser = null;
-    let currentGameId = null;
-    let playerColor = 'w';
-    let isOnlineGame = false;
+<footer>
+  <span class="foot-brand"><svg style="--pf:url(#gG);--ps:#2A1F0E"><use href="#pc-n"/></svg>HAMLE</span>
+  <span class="foot-note">Modüler stüdyo — kurallar motorunda, hesabın Lichess'te.<br>Token yalnızca kendi tarayıcında saklanır.</span>
+  <span class="foot-right"><a href="https://lichess.org" target="_blank" rel="noopener">lichess.org ↗</a><span>© 2026 HAMLE</span></span>
+</footer>
+</main>
 
-    const CLIENT_ID = 'twthr-github-io-chess';
-    const REDIRECT_URI = window.location.origin + window.location.pathname;
+<!-- ======= MODALLAR ======= -->
+<div class="modal" id="dlgLogin" role="dialog" aria-modal="true" aria-label="Lichess ile giriş">
+  <div class="scrim" data-close></div>
+  <div class="dialog">
+    <div class="dlg-head"><span class="li-promo-icon" style="margin:0;width:34px;height:34px"><svg style="width:22px;height:22px;--pf:#2B2620;--ps:#2B2620"><use href="#pc-n"/></svg></span><span class="dlg-title">Lichess ile Bağlan</span><button class="dlg-x" data-close aria-label="Kapat"><svg><use href="#i-x"/></svg></button></div>
+    <p class="dlg-sub">Kullanıcı adın, unvanın ve reytinglerin masaya gelsin; oyunların PGN'ine işlensin. İki yöntem de güvenli OAuth standardını kullanır.</p>
+    <button class="btn btn-lichess" id="btnOAuth" style="width:100%;padding:13px"><svg style="--pf:#2B2620;--ps:#2B2620;width:20px;height:20px"><use href="#pc-n"/></svg>Lichess'e yönlendir (OAuth PKCE)</button>
+    <div class="dlg-divider">VEYA</div>
+    <div class="field-label">Kişisel API Token</div>
+    <input class="dlg-input mono" id="tokenInput" type="password" placeholder="lip_••••••••••••••••••••" autocomplete="off" spellcheck="false">
+    <div class="dlg-actions"><button class="btn btn-gold" id="btnToken"><svg><use href="#i-check"/></svg>Token ile bağlan</button></div>
+    <div class="dlg-err" id="loginErr"></div>
+    <p class="dlg-note">Token oluşturmak için: <a href="https://lichess.org/account/oauth/token" target="_blank" rel="noopener">lichess.org/account/oauth/token ↗</a> (ek izin gerekmez).<br>OAuth dönüş adresi bu yayında otomatik: <code id="redirectNote"></code></p>
+  </div>
+</div>
 
-    // --- PKCE GÜVENLİK YARDIMCILARI (Lichess OAuth2 için) ---
-    function generateRandomString(length) {
-        const array = new Uint8Array(length);
-        window.crypto.getRandomValues(array);
-        return Array.from(array, dec => ('0' + dec.toString(16)).substr(-2)).join('');
-    }
+<div class="modal" id="dlgFEN" role="dialog" aria-modal="true" aria-label="FEN yükle">
+  <div class="scrim" data-close></div>
+  <div class="dialog">
+    <div class="dlg-head"><span class="dlg-title">FEN'den Konum Yükle</span><button class="dlg-x" data-close aria-label="Kapat"><svg><use href="#i-x"/></svg></button></div>
+    <p class="dlg-sub">Konum doğrulanır: şahlar, piyon sıraları, rok hakları ve şah tehdidi kontrol edilir. Hamle sırası sende olacak şekilde yeni oyun başlar.</p>
+    <input class="dlg-input mono" id="fenInput" spellcheck="false" autocomplete="off">
+    <div class="dlg-err" id="fenErr"></div>
+    <div class="dlg-actions"><button class="btn btn-ghost" data-close>Vazgeç</button><button class="btn btn-gold" id="btnFenApply"><svg><use href="#i-upload"/></svg>Yükle</button></div>
+  </div>
+</div>
 
-    async function sha256(plain) {
-        const encoder = new TextEncoder();
-        const data = encoder.encode(plain);
-        return window.crypto.subtle.digest('SHA-256', data);
-    }
+<div class="modal" id="dlgPromo" role="dialog" aria-modal="true" aria-label="Piyon terfisi">
+  <div class="scrim" data-close></div>
+  <div class="dialog" style="max-width:380px;text-align:center">
+    <div id="promoInner">
+      <div class="dlg-title">Terfi</div>
+      <p class="dlg-sub" style="margin-bottom:4px">Piyonun hangi taşa dönüşsün?</p>
+      <div class="promo-row" id="promoRow"></div>
+      <p class="dlg-note">Vazgeçmek için Esc veya dışarıya tıkla.</p>
+    </div>
+  </div>
+</div>
 
-    function base64urlencode(a) {
-        return btoa(String.fromCharCode.apply(null, new Uint8Array(a)))
-            .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-    }
+<div class="modal" id="dlgResult" role="dialog" aria-modal="true" aria-label="Oyun sonucu">
+  <div class="scrim" data-close></div>
+  <div class="dialog" style="max-width:420px">
+    <div class="result-icon" id="resIcon"><svg><use href="#i-crown"/></svg></div>
+    <div class="res-title" id="resTitle">Şah Mat!</div>
+    <div class="res-sub" id="resSub"></div>
+    <div class="res-reason" id="resReason"></div>
+    <div class="res-stats" id="resStats"></div>
+    <div class="dlg-actions">
+      <button class="btn btn-ghost" id="btnResPGN" title="PGN indir"><svg><use href="#i-download"/></svg></button>
+      <button class="btn btn-ghost" data-close>İncele</button>
+      <button class="btn btn-gold" id="btnRematch"><svg><use href="#i-play"/></svg>Rövanş</button>
+    </div>
+  </div>
+</div>
 
-    async function loginWithLichess() {
-        const verifier = generateRandomString(32);
-        localStorage.setItem('pkce_verifier', verifier);
-        const hashed = await sha256(verifier);
-        const challenge = base64urlencode(hashed);
-
-        const authUrl = `https://lichess.org/oauth?response_type=code&client_id=${CLIENT_ID}&redirect_uri=${encodeURIComponent(REDIRECT_URI)}&scope=board:play&code_challenge_method=S256&code_challenge=${challenge}`;
-        window.location.href = authUrl;
-    }
-
-    async function handleOAuthCallback() {
-        const urlParams = new URLSearchParams(window.location.search);
-        const code = urlParams.get('code');
-        if (code) {
-            const verifier = localStorage.getItem('pkce_verifier');
-            const response = await fetch('https://lichess.org/api/token', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                body: new URLSearchParams({
-                    grant_type: 'authorization_code',
-                    code: code,
-                    code_verifier: verifier,
-                    redirect_uri: REDIRECT_URI,
-                    client_id: CLIENT_ID
-                })
-            });
-            const data = await response.json();
-            if (data.access_token) {
-                lichessToken = data.access_token;
-                localStorage.setItem('lichess_token', lichessToken);
-                window.history.replaceState({}, document.title, REDIRECT_URI);
-                fetchLichessProfile();
-            }
-        } else if (lichessToken) {
-            fetchLichessProfile();
-        }
-    }
-
-    async function fetchLichessProfile() {
-        try {
-            const res = await fetch('https://lichess.org/api/account', {
-                headers: { 'Authorization': `Bearer ${lichessToken}` }
-            });
-            if (!res.ok) throw new Error('Token geçersiz');
-            lichessUser = await res.json();
-            document.getElementById('authArea').innerHTML = `
-                <span style="margin-right:10px; font-weight:600; color:#4ade80;">● ${lichessUser.username}</span>
-                <button class="btn btn-danger" style="padding:6px 12px; font-size:0.8rem;" onclick="logoutLichess()">Çıkış</button>
-            `;
-            document.getElementById('bottomPlayer').innerText = `${lichessUser.username} (Sen)`;
-            updateStatus(`Lichess hesabına bağlanıldı: ${lichessUser.username}. Online maç arayabilirsin!`);
-        } catch (e) {
-            logoutLichess();
-        }
-    }
-
-    function logoutLichess() {
-        localStorage.removeItem('lichess_token');
-        lichessToken = null;
-        lichessUser = null;
-        document.getElementById('authArea').innerHTML = `<button class="btn btn-lichess" onclick="loginWithLichess()">Lichess ile Giriş Yap</button>`;
-        document.getElementById('bottomPlayer').innerText = `Sen (Misafir)`;
-    }
-
-    // --- SATRANÇ TAHTASI VE HAMLE MANTIĞI ---
-    function onDragStart(source, piece) {
-        if (game.game_over()) return false;
-        if (isOnlineGame) {
-            if ((playerColor === 'w' && piece.search(/^b/) !== -1) ||
-                (playerColor === 'b' && piece.search(/^w/) !== -1)) {
-                return false;
-            }
-            if (game.turn() !== playerColor) return false;
-        } else {
-            if (piece.search(/^b/) !== -1) return false;
-        }
-    }
-
-    function onDrop(source, target) {
-        const moveObj = { from: source, to: target, promotion: 'q' };
-        const move = game.move(moveObj);
-        if (move === null) return 'snapback';
-
-        updateBoardUI();
-
-        if (isOnlineGame && currentGameId) {
-            sendMoveToLichess(source + target + (move.promotion || ''));
-        } else {
-            window.setTimeout(makeRandomAIMove, 300);
-        }
-    }
-
-    function onSnapEnd() {
-        board.position(game.fen());
-    }
-
-    // Basit Yerel Yapay Zeka (Pratik Modu İçin)
-    function makeRandomAIMove() {
-        const possibleMoves = game.moves();
-        if (game.game_over() || possibleMoves.length === 0) return;
-        const randomIdx = Math.floor(Math.random() * possibleMoves.length);
-        game.move(possibleMoves[randomIdx]);
-        board.position(game.fen());
-        updateBoardUI();
-    }
-
-    function updateBoardUI() {
-        document.getElementById('pgnDisplay').innerText = game.pgn() || 'Henüz hamle yapılmadı...';
-        let status = '';
-        let moveColor = game.turn() === 'b' ? 'Siyah' : 'Beyaz';
-
-        if (game.in_checkmate()) {
-            status = `Oyun Bitti! ${moveColor} mat oldu.`;
-        } else if (game.in_draw()) {
-            status = 'Oyun Berabere bitti!';
-        } else {
-            status = `Sıra: ${moveColor}`;
-            if (game.in_check()) status += ' (ŞAH!)';
-        }
-        updateStatus(status);
-    }
-
-    function updateStatus(msg) {
-        document.getElementById('gameStatus').innerText = msg;
-    }
-
-    // --- LICHESS ONLINE MAÇ ARAMA VE AKIŞ ---
-    async function startGame() {
-        const mode = document.getElementById('timeControl').value;
-        game.reset();
-        board.start();
-        updateBoardUI();
-
-        if (mode === 'local') {
-            isOnlineGame = false;
-            playerColor = 'w';
-            board.orientation('white');
-            document.getElementById('topPlayer').innerText = 'Yapay Zeka (Bot)';
-            updateStatus('Yerel pratik maçı başladı. Beyaz taşlarla oynuyorsun.');
-            return;
-        }
-
-        if (!lichessToken) {
-            alert('Online Lichess maçı oynamak için önce sağ üstten Lichess hesabınla giriş yapmalısın!');
-            return;
-        }
-
-        isOnlineGame = true;
-        const [time, inc] = mode.split('+');
-        updateStatus(`Lichess üzerinde ${mode} rakip aranıyor... Lütfen bekle.`);
-
-        // Lichess Seek (Rakip Arama) API'si
-        fetch('https://lichess.org/api/board/seek', {
-            method: 'POST',
-            headers: {
-                'Authorization': `Bearer ${lichessToken}`,
-                'Content-Type': 'application/x-www-form-urlencoded'
-            },
-            body: new URLSearchParams({
-                rated: 'false',
-                time: time,
-                increment: inc,
-                variant: 'standard',
-                color: 'random'
-            })
-        });
-
-        listenToLichessEvents();
-    }
-
-    async function listenToLichessEvents() {
-        const response = await fetch('https://lichess.org/api/stream/event', {
-            headers: { 'Authorization': `Bearer ${lichessToken}` }
-        });
-        const reader = response.body.getReader();
-        const decoder = new TextDecoder();
-
-        while (true) {
-            const { done, value } = await reader.read();
-            if (done) break;
-            const lines = decoder.decode(value).split('\n');
-            for (const line of lines) {
-                if (!line.trim()) continue;
-                const event = JSON.parse(line);
-                if (event.type === 'gameStart') {
-                    currentGameId = event.game.id;
-                    streamLichessGame(currentGameId);
-                    return;
-                }
-            }
-        }
-    }
-
-    async function streamLichessGame(gameId) {
-        const response = await fetch(`https://lichess.org/api/board/game/stream/${gameId}`, {
-            headers: { 'Authorization': `Bearer ${lichessToken}` }
-        });
-        const reader = response.body.getReader();
-        const decoder = new TextDecoder();
-
-        while (true) {
-            const { done, value } = await reader.read();
-            if (done) break;
-            const lines = decoder.decode(value).split('\n');
-            for (const line of lines) {
-                if (!line.trim()) continue;
-                const data = JSON.parse(line);
-
-                if (data.type === 'gameFull') {
-                    playerColor = data.white.id === lichessUser.id ? 'w' : 'b';
-                    board.orientation(playerColor === 'w' ? 'white' : 'black');
-                    const opponent = playerColor === 'w' ? data.black : data.white;
-                    document.getElementById('topPlayer').innerText = `${opponent.name || 'Lichess Rakibi'} (${opponent.rating || '?'})`;
-                    syncMoves(data.state.moves);
-                } else if (data.type === 'gameState') {
-                    syncMoves(data.moves);
-                }
-            }
-        }
-    }
-
-    function syncMoves(movesStr) {
-        game.reset();
-        if (movesStr) {
-            const moves = movesStr.split(' ');
-            for (const m of moves) {
-                game.move({
-                    from: m.substring(0, 2),
-                    to: m.substring(2, 4),
-                    promotion: m.length > 4 ? m[4] : undefined
-                });
-            }
-        }
-        board.position(game.fen());
-        updateBoardUI();
-    }
-
-    async function sendMoveToLichess(uciMove) {
-        await fetch(`https://lichess.org/api/board/game/${currentGameId}/move/${uciMove}`, {
-            method: 'POST',
-            headers: { 'Authorization': `Bearer ${lichessToken}` }
-        });
-    }
-
-    async function resignGame() {
-        if (isOnlineGame && currentGameId && lichessToken) {
-            await fetch(`https://lichess.org/api/board/game/${currentGameId}/resign`, {
-                method: 'POST',
-                headers: { 'Authorization': `Bearer ${lichessToken}` }
-            });
-            updateStatus('Online maç terk edildi.');
-            currentGameId = null;
-            isOnlineGame = false;
-        } else {
-            game.reset();
-            board.start();
-            updateBoardUI();
-        }
-    }
-
-    // Tahtayı Başlat
-    board = Chessboard('myBoard', {
-        draggable: true,
-        position: 'start',
-        pieceTheme: 'https://lichess1.org/assets/piece/cburnett/{piece}.svg',
-        onDragStart: onDragStart,
-        onDrop: onDrop,
-        onSnapEnd: onSnapEnd
-    });
-
-    window.addEventListener('resize', board.resize);
-    handleOAuthCallback();
-</script>
-
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<canvas id="confetti" hidden></canvas>
+<div class="sr" id="srLive" aria-live="polite"></div>
+<noscript><div style="position:fixed;inset:0;background:#0C1B17;color:#F4EAD5;display:grid;place-items:center;z-index:999;font-family:sans-serif;padding:24px;text-align:center">HAMLE'nin çalışması için JavaScript gereklidir.</div></noscript>
+<script type="module" src="js/app.js"></script>
 </body>
 </html>
