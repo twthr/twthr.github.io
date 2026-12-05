@@ -78,20 +78,24 @@
             display: block;
         }
 
-        /* "Aynı Tahtadan Oyna" Modu Özel Sabit & Karşılıklı Düzen */
+        /* "Aynı Tahtadan Oyna" Modu Özel Ekran Düzeni */
         body.local-mode-active {
             overflow: hidden !important;
             height: 100dvh;
             max-height: 100dvh;
         }
+        body.local-mode-active header {
+            display: none !important;
+        }
         body.local-mode-active main {
             overflow: hidden !important;
-            height: calc(100dvh - 53px);
-            padding: 0.35rem 0.5rem !important;
+            height: 100dvh;
+            max-height: 100dvh;
+            padding: 0.25rem !important;
         }
         body.local-mode-active .board-container {
-            width: min(88vw, 48dvh, 460px);
-            height: min(88vw, 48dvh, 460px);
+            width: min(92vw, 92dvh, 520px);
+            height: min(92vw, 92dvh, 520px);
         }
         .rotate-180-panel {
             transform: rotate(180deg);
@@ -99,8 +103,8 @@
 
         /* Özel Kaydırma Çubuğu */
         ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
+            width: 5px;
+            height: 5px;
         }
         ::-webkit-scrollbar-track {
             background: #1f1e1b;
@@ -447,35 +451,36 @@
 
         <!-- 2B. OYUN EKRANI ("AYNI TAHTADAN OYNA" ÖZEL SABİT VE KARŞILIKLI DÜZEN) -->
         <section id="local-game-view" class="hidden w-full h-full flex-col items-center justify-between max-w-xl mx-auto select-none">
+        <!-- 2B. OYUN EKRANI ("AYNI TAHTADAN OYNA" ÖZEL ESNEK VE MERKEZİ DÜZEN) -->
+        <section id="local-game-view" class="hidden w-full h-full flex-col items-center justify-between max-w-lg mx-auto select-none py-1">
             
-            <!-- ÜST OYUNCU PANELİ (SİYAH - 180 DERECE TERS) -->
-            <div class="w-full max-w-[460px] rotate-180-panel flex flex-col gap-1.5 bg-[#21201d] border border-[#363430] rounded-xl p-2 shadow-lg">
-                <!-- Üst Oyuncu Başlık, Süre ve Geri/İleri Kontrolleri -->
+            <!-- ÜST OYUNCU PANELİ (SİYAH - 180 DERECE TERS, TAHTANIN HEMEN ÜSTÜ) -->
+            <div class="w-full max-w-[min(92vw,92dvh,520px)] rotate-180-panel flex flex-col gap-1 bg-[#21201d] border border-[#363430] rounded-t-xl px-3 py-2 shadow-lg">
+                <!-- Üst Sayaç ve Kontroller -->
                 <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2 min-w-0">
                         <span class="w-3.5 h-3.5 rounded-full bg-[#141311] border border-white/40 shrink-0"></span>
-                        <span class="text-xs sm:text-sm font-bold text-white truncate">Siyah</span>
+                        <span class="text-xs font-bold text-white truncate">Siyah</span>
                         <div id="local-top-captured" class="flex items-center gap-0.5 text-[11px] text-[#a8a59e] truncate"></div>
                     </div>
-
                     <div class="flex items-center gap-1.5 shrink-0">
-                        <button onclick="undoMove()" id="local-top-undo" title="Geri Al" class="p-1.5 rounded-lg bg-[#2c2b28] hover:bg-[#383632] disabled:opacity-35 text-white border border-[#3e3c37]">
+                        <button onclick="undoMove()" id="local-top-undo" title="Geri Al" class="p-1 rounded-lg bg-[#2c2b28] hover:bg-[#383632] disabled:opacity-35 text-white border border-[#3e3c37]">
                             <i data-lucide="chevron-left" class="w-4 h-4"></i>
                         </button>
-                        <button onclick="redoMove()" id="local-top-redo" title="İleri Al" class="p-1.5 rounded-lg bg-[#2c2b28] hover:bg-[#383632] disabled:opacity-35 text-white border border-[#3e3c37]">
+                        <button onclick="redoMove()" id="local-top-redo" title="İleri Al" class="p-1 rounded-lg bg-[#2c2b28] hover:bg-[#383632] disabled:opacity-35 text-white border border-[#3e3c37]">
                             <i data-lucide="chevron-right" class="w-4 h-4"></i>
                         </button>
-                        <button onclick="rematchOrRestart()" title="Yeniden Başlat" class="p-1.5 rounded-lg bg-[#2c2b28] hover:bg-[#383632] text-[#a8a59e] border border-[#3e3c37]">
+                        <button onclick="rematchOrRestart()" title="Yeniden Başlat" class="p-1 rounded-lg bg-[#2c2b28] hover:bg-[#383632] text-[#a8a59e] border border-[#3e3c37]">
                             <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
                         </button>
-                        <div id="local-top-clock" class="font-mono text-sm sm:text-base font-bold px-2.5 py-0.5 rounded-lg bg-[#1c1b18] text-[#9b9890] border border-[#302e2a]">
+                        <div id="local-top-clock" class="font-mono text-sm font-bold px-2 py-0.5 rounded-lg bg-[#1c1b18] text-[#9b9890] border border-[#302e2a]">
                             ∞
                         </div>
                     </div>
                 </div>
 
-                <!-- Üst Oyuncu Bağımsız Kaydırılabilir Hamleler Tablosu (180 Derece Ters) -->
-                <div id="local-top-moves-scroll" class="w-full h-16 overflow-y-auto bg-[#191815] rounded-lg border border-[#2f2d29]">
+                <!-- Üst Kalan Boşluğu Dolduran Bağımsız Kaydırılabilir Hamleler Tablosu (180 Derece Ters) -->
+                <div id="local-top-moves-scroll" class="w-full h-20 sm:h-24 overflow-y-auto bg-[#191815] rounded-lg border border-[#2f2d29]">
                     <table class="w-full text-xs text-left border-collapse">
                         <thead class="bg-[#23211e] text-[#8b8982] text-[10px] sticky top-0 border-b border-[#302e2a]">
                             <tr>
@@ -489,8 +494,8 @@
                 </div>
             </div>
 
-            <!-- ORTA: SABİT SATRANÇ TAHTASI -->
-            <div class="relative board-container border-2 border-[#3e3c37] rounded-lg shadow-2xl bg-[#262421] shrink-0 overflow-hidden">
+            <!-- ORTA: EKRANIN KISA KENARINA GÖRE ESNEK VE MERKEZİ SATRANÇ TAHTASI -->
+            <div class="relative board-container border-2 border-[#3e3c37] shadow-2xl bg-[#262421] shrink-0 overflow-hidden my-auto">
                 <div id="local-chessboard" class="w-full h-full grid grid-cols-8 grid-rows-8"></div>
 
                 <!-- Piyon Terfi (Promotion) Seçimi -->
@@ -518,10 +523,10 @@
                 </div>
             </div>
 
-            <!-- ALT OYUNCU PANELİ (BEYAZ - DÜZ) -->
-            <div class="w-full max-w-[460px] flex flex-col gap-1.5 bg-[#21201d] border border-[#363430] rounded-xl p-2 shadow-lg">
-                <!-- Alt Oyuncu Bağımsız Kaydırılabilir Hamleler Tablosu (Düz) -->
-                <div id="local-bottom-moves-scroll" class="w-full h-16 overflow-y-auto bg-[#191815] rounded-lg border border-[#2f2d29]">
+            <!-- ALT OYUNCU PANELİ (BEYAZ - DÜZ, TAHTANIN HEMEN ALTI) -->
+            <div class="w-full max-w-[min(92vw,92dvh,520px)] flex flex-col gap-1 bg-[#21201d] border border-[#363430] rounded-b-xl px-3 py-2 shadow-lg">
+                <!-- Alt Kalan Boşluğu Dolduran Bağımsız Kaydırılabilir Hamleler Tablosu (Düz) -->
+                <div id="local-bottom-moves-scroll" class="w-full h-20 sm:h-24 overflow-y-auto bg-[#191815] rounded-lg border border-[#2f2d29]">
                     <table class="w-full text-xs text-left border-collapse">
                         <thead class="bg-[#23211e] text-[#8b8982] text-[10px] sticky top-0 border-b border-[#302e2a]">
                             <tr>
@@ -534,25 +539,24 @@
                     </table>
                 </div>
 
-                <!-- Alt Oyuncu Başlık, Süre ve Geri/İleri Kontrolleri -->
+                <!-- Alt Sayaç ve Kontroller -->
                 <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2 min-w-0">
                         <span class="w-3.5 h-3.5 rounded-full bg-[#fffdf8] border border-black/40 shrink-0"></span>
-                        <span class="text-xs sm:text-sm font-bold text-white truncate">Beyaz</span>
+                        <span class="text-xs font-bold text-white truncate">Beyaz</span>
                         <div id="local-bottom-captured" class="flex items-center gap-0.5 text-[11px] text-[#a8a59e] truncate"></div>
                     </div>
-
                     <div class="flex items-center gap-1.5 shrink-0">
-                        <button onclick="undoMove()" id="local-bottom-undo" title="Geri Al" class="p-1.5 rounded-lg bg-[#2c2b28] hover:bg-[#383632] disabled:opacity-35 text-white border border-[#3e3c37]">
+                        <button onclick="undoMove()" id="local-bottom-undo" title="Geri Al" class="p-1 rounded-lg bg-[#2c2b28] hover:bg-[#383632] disabled:opacity-35 text-white border border-[#3e3c37]">
                             <i data-lucide="chevron-left" class="w-4 h-4"></i>
                         </button>
-                        <button onclick="redoMove()" id="local-bottom-redo" title="İleri Al" class="p-1.5 rounded-lg bg-[#2c2b28] hover:bg-[#383632] disabled:opacity-35 text-white border border-[#3e3c37]">
+                        <button onclick="redoMove()" id="local-bottom-redo" title="İleri Al" class="p-1 rounded-lg bg-[#2c2b28] hover:bg-[#383632] disabled:opacity-35 text-white border border-[#3e3c37]">
                             <i data-lucide="chevron-right" class="w-4 h-4"></i>
                         </button>
-                        <button onclick="returnToHome()" title="Ana Menü" class="p-1.5 rounded-lg bg-[#2c2b28] hover:bg-[#383632] text-[#a8a59e] border border-[#3e3c37]">
+                        <button onclick="returnToHome()" title="Ana Menü" class="p-1 rounded-lg bg-[#2c2b28] hover:bg-[#383632] text-[#a8a59e] border border-[#3e3c37]">
                             <i data-lucide="home" class="w-3.5 h-3.5"></i>
                         </button>
-                        <div id="local-bottom-clock" class="font-mono text-sm sm:text-base font-bold px-2.5 py-0.5 rounded-lg bg-[#1c1b18] text-white border border-[#302e2a]">
+                        <div id="local-bottom-clock" class="font-mono text-sm font-bold px-2 py-0.5 rounded-lg bg-[#1c1b18] text-white border border-[#302e2a]">
                             ∞
                         </div>
                     </div>
