@@ -89,8 +89,8 @@
             padding: 0.25rem 0.5rem !important;
         }
         body.local-mode-active .board-container {
-            width: min(90vw, 58dvh, 520px);
-            height: min(90vw, 58dvh, 520px);
+            width: min(90vw, 56dvh, 500px);
+            height: min(90vw, 56dvh, 500px);
         }
         .rotate-180-panel {
             transform: rotate(180deg);
@@ -163,13 +163,13 @@
         </div>
     </header>
 
-    <!-- BİLDİRİM BANNERI (Alert yerine) -->
+    <!-- BİLDİRİM BANNERI -->
     <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
     <!-- ANA İÇERİK ALANI -->
     <main class="flex-1 flex flex-col items-center justify-center p-4">
 
-        <!-- 1. ANA SAYFA: 4 MOD SEÇİM EKRANI (2x2 KOMPAKT DÜZEN) -->
+        <!-- 1. ANA SAYFA: 4 MOD SEÇİM EKRANI -->
         <section id="home-view" class="w-full max-w-2xl mx-auto my-auto py-4">
             <div class="text-center mb-5">
                 <h2 class="text-xl sm:text-2xl font-bold text-white mb-1">Oyun Modu Seçin</h2>
@@ -265,10 +265,9 @@
             </div>
         </section>
 
-        <!-- 2A. OYUN EKRANI (STANDART MODLAR: LICHESS LOBİSİ, STOCKFISH, ARKADAŞLA OYNA) -->
+        <!-- 2A. OYUN EKRANI (STANDART MODLAR) -->
         <section id="game-view" class="hidden w-full max-w-6xl mx-auto flex-col lg:flex-row items-center lg:items-start justify-center gap-6 py-2">
             
-            <!-- SOL / ORTA: TAHTA VE OYUNCU BİLGİLERİ -->
             <div class="flex flex-col items-center">
                 <!-- Üst Oyuncu Çubuğu -->
                 <div class="w-full flex items-center justify-between bg-[#262421] px-3.5 py-2 rounded-t-xl border border-b-0 border-[#363430]">
@@ -291,7 +290,7 @@
                 <div class="relative board-container border-x border-[#363430] shadow-2xl bg-[#262421]">
                     <div id="chessboard" class="w-full h-full grid grid-cols-8 grid-rows-8"></div>
 
-                    <!-- Piyon Terfi (Promotion) Seçim Arayüzü -->
+                    <!-- Piyon Terfi Seçim Arayüzü -->
                     <div id="promotion-modal" class="hidden absolute inset-0 bg-black/70 z-20 flex items-center justify-center">
                         <div class="bg-[#262421] border border-[#45423d] rounded-xl p-4 shadow-2xl text-center">
                             <p class="text-sm font-semibold text-white mb-3">Terfi Taşını Seçin</p>
@@ -350,13 +349,14 @@
                         <button onclick="flipBoard()" title="Tahtayı Çevir" class="p-2 rounded-lg bg-[#2c2b28] hover:bg-[#383632] text-[#bababa] transition">
                             <i data-lucide="repeat" class="w-4 h-4"></i>
                         </button>
-                        <button onclick="returnToHome()" title="Ana Menü" class="p-2 rounded-lg bg-[#2c2b28] hover:bg-[#383632] text-[#bababa] transition">
-                            <i data-lucide="home" class="w-4 h-4"></i>
+                        <!-- Stockfish / Çevrimdışı modda ana ekrana dön yerine maçı iptal et/terk et -->
+                        <button id="btn-side-abort" onclick="returnToHome()" title="Maçı İptal Et" class="p-2 rounded-lg bg-[#2c2b28] hover:bg-red-950/50 text-[#bababa] hover:text-red-300 transition">
+                            <i data-lucide="x-circle" class="w-4 h-4 text-red-400"></i>
                         </button>
                     </div>
                 </div>
 
-                <!-- Gelen Teklif Bildirim Kutusu (Beraberlik / Geri Alma Teklifleri) -->
+                <!-- Gelen Teklif Bildirim Kutusu -->
                 <div id="incoming-offer-box" class="hidden bg-[#2e2b22] border-b border-[#594e32] px-4 py-2.5 flex items-center justify-between gap-2">
                     <span id="incoming-offer-text" class="text-xs font-medium text-[#f0d9b5]">Rakip beraberlik teklif ediyor.</span>
                     <div class="flex items-center gap-1.5">
@@ -374,7 +374,7 @@
                     </span>
                 </div>
 
-                <!-- HAMLELER TABLOSU (Move History Table) -->
+                <!-- HAMLELER TABLOSU -->
                 <div class="flex-1 overflow-y-auto min-h-[200px] max-h-[300px] lg:max-h-none" id="moves-scroll-container">
                     <table class="w-full text-sm text-left border-collapse">
                         <thead class="bg-[#1e1d1a] text-[#8b8982] text-xs sticky top-0 border-b border-[#302e2a]">
@@ -384,19 +384,17 @@
                                 <th class="py-2 px-3 font-medium">Siyah</th>
                             </tr>
                         </thead>
-                        <tbody id="move-history-tbody" class="divide-y divide-[#2d2b27]/50 font-mono text-xs sm:text-sm">
-                            <!-- Hamleler buraya dinamik eklenecek -->
-                        </tbody>
+                        <tbody id="move-history-tbody" class="divide-y divide-[#2d2b27]/50 font-mono text-xs sm:text-sm"></tbody>
                     </table>
                     <div id="empty-moves-placeholder" class="py-12 text-center text-xs text-[#6e6c66]">
                         Henüz hamle yapılmadı.
                     </div>
                 </div>
 
-                <!-- OYUN KONTROL TUŞLARI (Moda göre değişir) -->
+                <!-- OYUN KONTROL TUŞLARI -->
                 <div class="p-3 bg-[#21201d] border-t border-[#363430]">
                     
-                    <!-- A) ÇEVRİMİÇİ MODLAR (Lichess Lobisi & Arkadaşınla Oyna): Terk Et, Beraberlik Teklif Et, Geri Alma Teklif Et -->
+                    <!-- A) ÇEVRİMİÇİ MODLAR -->
                     <div id="online-controls" class="hidden flex-col gap-2">
                         <div class="grid grid-cols-3 gap-2">
                             <button id="btn-propose-takeback" onclick="proposeTakeback()" class="flex flex-col items-center justify-center gap-1 py-2.5 px-2 rounded-lg bg-[#2c2b28] hover:bg-[#383632] text-[#d4d2cd] text-xs font-medium border border-[#3a3833] transition">
@@ -413,7 +411,6 @@
                             </button>
                         </div>
 
-                        <!-- Terk Etme Onay Satırı -->
                         <div id="resign-confirm-bar" class="hidden items-center justify-between bg-red-950/40 border border-red-800/50 rounded-lg px-3 py-2">
                             <span class="text-xs text-red-200 font-medium">Maçı terk etmek istediğinize emin misiniz?</span>
                             <div class="flex items-center gap-1.5">
@@ -423,7 +420,7 @@
                         </div>
                     </div>
 
-                    <!-- B) YEREL VE STOCKFISH MODLARI: Direkt Geri Al ve İleri Al -->
+                    <!-- B) YEREL VE STOCKFISH MODLARI -->
                     <div id="offline-controls" class="hidden flex-col gap-2">
                         <div class="grid grid-cols-2 gap-2">
                             <button id="btn-undo-move" onclick="undoMove()" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg bg-[#2c2b28] hover:bg-[#383632] disabled:opacity-40 disabled:pointer-events-none text-white text-xs sm:text-sm font-medium border border-[#3a3833] transition">
@@ -435,8 +432,8 @@
                                 <i data-lucide="chevron-right" class="w-4 h-4"></i>
                             </button>
                         </div>
-                        <button onclick="rematchOrRestart()" class="w-full py-2 px-3 rounded-lg bg-[#262421] hover:bg-[#302e2a] text-[#9b9890] hover:text-white text-xs font-medium border border-[#33312d] transition">
-                            Tahtayı Sıfırla / Yeniden Başlat
+                        <button onclick="returnToHome()" class="w-full py-2 px-3 rounded-lg bg-[#3a2525] hover:bg-[#4a2e2e] text-red-200 hover:text-white text-xs font-semibold border border-red-900/50 transition">
+                            Maçı İptal Et / Ana Menüye Dön
                         </button>
                     </div>
 
@@ -445,10 +442,10 @@
         </section>
 
         <!-- 2B. OYUN EKRANI ("AYNI TAHTADAN OYNA" ÖZEL SABİT VE KARŞILIKLI DÜZEN) -->
-        <section id="local-game-view" class="hidden w-full h-full flex-col items-center justify-between max-w-xl mx-auto select-none">
+        <section id="local-game-view" class="hidden w-full h-full flex-col items-center justify-center gap-3 max-w-xl mx-auto select-none">
             
-            <!-- ÜST OYUNCU PANELİ (SİYAH - 180 DERECE TERS) -->
-            <div class="w-full max-w-[520px] rotate-180-panel flex flex-col gap-1 bg-[#21201d] border border-[#363430] rounded-xl p-2 shadow-lg">
+            <!-- ÜST OYUNCU PANELİ (SİYAH - 180 DERECE TERS, TAHTANIN HEMEN ÜSTÜNDE) -->
+            <div class="w-full max-w-[500px] rotate-180-panel flex flex-col gap-1 bg-[#21201d] border border-[#363430] rounded-xl p-2 shadow-lg">
                 <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2 min-w-0">
                         <span class="w-3.5 h-3.5 rounded-full bg-[#141311] border border-white/40 shrink-0"></span>
@@ -463,8 +460,9 @@
                         <button onclick="redoMove()" id="local-top-redo" title="İleri Al" class="p-1.5 rounded-lg bg-[#2c2b28] hover:bg-[#383632] disabled:opacity-35 text-white border border-[#3e3c37]">
                             <i data-lucide="chevron-right" class="w-4 h-4"></i>
                         </button>
-                        <button onclick="rematchOrRestart()" title="Yeniden Başlat" class="p-1.5 rounded-lg bg-[#2c2b28] hover:bg-[#383632] text-[#a8a59e] border border-[#3e3c37]">
-                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                        <!-- İki yere de Maçı İptal Et tuşu konuldu -->
+                        <button onclick="returnToHome()" title="Maçı İptal Et" class="p-1.5 rounded-lg bg-[#3a2525] hover:bg-red-950 text-red-200 border border-red-900/50">
+                            <i data-lucide="x-circle" class="w-3.5 h-3.5"></i>
                         </button>
                         <div id="local-top-clock" class="font-mono text-sm sm:text-base font-bold px-2.5 py-0.5 rounded-lg bg-[#1c1b18] text-[#9b9890] border border-[#302e2a]">
                             ∞
@@ -477,7 +475,7 @@
             <div class="relative board-container border-2 border-[#3e3c37] rounded-lg shadow-2xl bg-[#262421] shrink-0 overflow-hidden">
                 <div id="local-chessboard" class="w-full h-full grid grid-cols-8 grid-rows-8"></div>
 
-                <!-- Piyon Terfi (Promotion) Seçimi -->
+                <!-- Piyon Terfi Seçimi -->
                 <div id="local-promotion-modal" class="hidden absolute inset-0 bg-black/75 z-20 flex items-center justify-center">
                     <div id="local-promotion-box" class="bg-[#262421] border border-[#45423d] rounded-xl p-4 shadow-2xl text-center">
                         <p class="text-sm font-semibold text-white mb-3">Terfi Taşını Seçin</p>
@@ -502,8 +500,8 @@
                 </div>
             </div>
 
-            <!-- ALT OYUNCU PANELİ (BEYAZ - DÜZ) -->
-            <div class="w-full max-w-[520px] flex flex-col gap-1 bg-[#21201d] border border-[#363430] rounded-xl p-2 shadow-lg">
+            <!-- ALT OYUNCU PANELİ (BEYAZ - DÜZ, TAHTANIN HEMEN ALTINDA) -->
+            <div class="w-full max-w-[500px] flex flex-col gap-1 bg-[#21201d] border border-[#363430] rounded-xl p-2 shadow-lg">
                 <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2 min-w-0">
                         <span class="w-3.5 h-3.5 rounded-full bg-[#fffdf8] border border-black/40 shrink-0"></span>
@@ -518,8 +516,9 @@
                         <button onclick="redoMove()" id="local-bottom-redo" title="İleri Al" class="p-1.5 rounded-lg bg-[#2c2b28] hover:bg-[#383632] disabled:opacity-35 text-white border border-[#3e3c37]">
                             <i data-lucide="chevron-right" class="w-4 h-4"></i>
                         </button>
-                        <button onclick="returnToHome()" title="Ana Menü" class="p-1.5 rounded-lg bg-[#2c2b28] hover:bg-[#383632] text-[#a8a59e] border border-[#3e3c37]">
-                            <i data-lucide="home" class="w-3.5 h-3.5"></i>
+                        <!-- İki yere de Maçı İptal Et tuşu konuldu -->
+                        <button onclick="returnToHome()" title="Maçı İptal Et" class="p-1.5 rounded-lg bg-[#3a2525] hover:bg-red-950 text-red-200 border border-red-900/50">
+                            <i data-lucide="x-circle" class="w-3.5 h-3.5"></i>
                         </button>
                         <div id="local-bottom-clock" class="font-mono text-sm sm:text-base font-bold px-2.5 py-0.5 rounded-lg bg-[#1c1b18] text-white border border-[#302e2a]">
                             ∞
@@ -541,7 +540,6 @@
             <h3 id="setup-modal-title" class="text-xl font-bold text-white mb-1">Oyun Ayarları</h3>
             <p id="setup-modal-desc" class="text-xs text-[#9b9890] mb-5">Tercihlerinizi belirleyip oyunu başlatın.</p>
 
-            <!-- Lichess Giriş Uyarısı (Lichess modları için) -->
             <div id="setup-lichess-warning" class="hidden mb-4 p-3 rounded-xl bg-[#2e291d] border border-[#5c4d28] text-xs text-[#ebd59b]">
                 <div class="flex items-start gap-2">
                     <i data-lucide="alert-circle" class="w-4 h-4 text-[#e6912c] shrink-0 mt-0.5"></i>
@@ -555,7 +553,7 @@
                 </div>
             </div>
 
-            <!-- 1. Stockfish Seviye Seçimi (1-8) -->
+            <!-- Stockfish Seviye Seçimi -->
             <div id="setup-stockfish-level" class="hidden mb-5">
                 <div class="flex items-center justify-between mb-2">
                     <label class="text-xs font-semibold uppercase tracking-wider text-[#a8a59e]">Stockfish Seviyesi</label>
@@ -573,7 +571,7 @@
                 </div>
             </div>
 
-            <!-- 2. Puanlı / Puansız Seçimi (Lichess Modları) -->
+            <!-- Puanlı / Puansız Seçimi -->
             <div id="setup-rated-group" class="hidden mb-5">
                 <label class="block text-xs font-semibold uppercase tracking-wider text-[#a8a59e] mb-2">Oyun Türü</label>
                 <div class="grid grid-cols-2 gap-2">
@@ -584,10 +582,10 @@
                         Puanlı
                     </button>
                 </div>
-                <p id="rated-note" class="hidden text-[11px] text-[#e6912c] mt-1.5">Not: Lichess kuralları gereği süresiz (yazışmalı) maçlar yalnızca puansız oynanabilir.</p>
+                <p id="rated-note" class="hidden text-[11px] text-[#e6912c] mt-1.5">Not: Lichess kuralları gereği süresiz maçlar yalnızca puansız oynanabilir.</p>
             </div>
 
-            <!-- 3. Süre Kontrolü (Süreli / Süresiz) -->
+            <!-- Süre Kontrolü -->
             <div id="setup-time-group" class="mb-5">
                 <div class="flex items-center justify-between mb-2">
                     <label class="text-xs font-semibold uppercase tracking-wider text-[#a8a59e]">Süre Kontrolü</label>
@@ -608,13 +606,13 @@
                 </button>
             </div>
 
-            <!-- 4. Arkadaş Daveti Seçeneği (Sadece Arkadaşla Oyna Modu) -->
+            <!-- Arkadaş Daveti Seçeneği -->
             <div id="setup-friend-target" class="hidden mb-5">
                 <label class="block text-xs font-semibold uppercase tracking-wider text-[#a8a59e] mb-2">Rakip Seçimi (İsteğe Bağlı)</label>
                 <input type="text" id="friend-username-input" placeholder="Lichess kullanıcı adı (boş bırakırsanız davet linki oluşur)" class="w-full bg-[#1b1a17] border border-[#3e3c37] focus:border-[#e6912c] rounded-xl px-3.5 py-2.5 text-sm text-white outline-none placeholder:text-[#6e6c66]">
             </div>
 
-            <!-- 5. Taş Rengi Seçimi (Siyah / Rastgele / Beyaz) -->
+            <!-- Taş Rengi Seçimi -->
             <div id="setup-color-group" class="mb-6">
                 <label class="block text-xs font-semibold uppercase tracking-wider text-[#a8a59e] mb-2">Taş Rengi</label>
                 <div class="grid grid-cols-3 gap-2.5">
@@ -648,9 +646,8 @@
                     <span id="matchmaking-status-text">Lichess lobisinde rakip aranıyor...</span>
                 </div>
 
-                <!-- Arkadaş Davet Linki Kutusu -->
                 <div id="challenge-link-box" class="hidden mb-3 text-left">
-                    <p class="text-xs text-[#a8a59e] mb-1.5">Bu bağlantıyı arkadaşınıza gönderin. Bağlantıyı açtığında oyun otomatik başlar:</p>
+                    <p class="text-xs text-[#a8a59e] mb-1.5">Bu bağlantıyı arkadaşınıza gönderin:</p>
                     <div class="flex items-center gap-1.5">
                         <input type="text" id="challenge-url-input" readonly class="flex-1 bg-[#1b1a17] border border-[#3e3c37] rounded-lg px-3 py-2 text-xs text-white font-mono">
                         <button onclick="copyChallengeUrl()" class="px-3 py-2 bg-[#3692e7] hover:bg-[#4da3f5] text-white text-xs font-semibold rounded-lg">Kopyala</button>
@@ -664,7 +661,7 @@
         </div>
     </div>
 
-    <!-- LICHESS GİRİŞ MODALI (OAuth2 PKCE + Kişisel Erişim Anahtarı) -->
+    <!-- LICHESS GİRİŞ MODALI -->
     <div id="lichess-auth-modal" class="hidden fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4">
         <div class="bg-[#262421] border border-[#3e3c37] rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
             <button onclick="closeLichessAuthModal()" class="absolute top-4 right-4 text-[#8b8982] hover:text-white p-1.5 rounded-lg bg-[#2f2d29]">
@@ -672,9 +669,8 @@
             </button>
 
             <h3 class="text-xl font-bold text-white mb-1">Lichess Hesabı ile Bağlan</h3>
-            <p class="text-xs text-[#9b9890] mb-5">Lichess lobisinde oynamak ve arkadaşlarınıza meydan okumak için Lichess hesabınızı bağlayın.</p>
+            <p class="text-xs text-[#9b9890] mb-5">Lichess lobisinde oynamak için hesabınızı bağlayın.</p>
 
-            <!-- Yöntem 1: OAuth2 ile Tek Tıkla Giriş -->
             <button onclick="startLichessOAuth()" class="w-full py-3 px-4 rounded-xl bg-[#629924] hover:bg-[#72ad2d] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md transition mb-4">
                 <i data-lucide="external-link" class="w-4 h-4"></i>
                 <span>Lichess.org Üzerinden Giriş Yap (OAuth)</span>
@@ -686,11 +682,10 @@
                 <div class="flex-grow border-t border-[#383632]"></div>
             </div>
 
-            <!-- Yöntem 2: Kişisel Erişim Anahtarı (Iframe / Lokal Ortamlar İçin Kesin Çözüm) -->
             <div class="bg-[#1e1d1a] p-3.5 rounded-xl border border-[#33312c]">
                 <label class="block text-xs font-semibold text-[#d4d2cd] mb-1">Lichess Kişisel API Anahtarı</label>
                 <p class="text-[11px] text-[#8b8982] mb-2.5">
-                    <a href="https://lichess.org/account/oauth/token/create?scopes[]=board:play&scopes[]=challenge:read&scopes[]=challenge:write&description=SatrancWeb" target="_blank" rel="noopener noreferrer" class="text-[#4da3f5] underline hover:text-white">Buraya tıklayarak</a> Lichess'ten <code class="text-[#d4d2cd]">board:play</code> izinli anahtar oluşturup yapıştırabilirsiniz.
+                    <a href="https://lichess.org/account/oauth/token/create?scopes[]=board:play&scopes[]=challenge:read&scopes[]=challenge:write&description=SatrancWeb" target="_blank" rel="noopener noreferrer" class="text-[#4da3f5] underline hover:text-white">Buraya tıklayarak</a> anahtar oluşturabilirsiniz.
                 </p>
                 <div class="flex gap-2">
                     <input type="password" id="lichess-token-input" placeholder="lip_xxxxxxxxxxxx" class="flex-1 bg-[#141311] border border-[#3e3c37] focus:border-[#629924] rounded-lg px-3 py-2 text-xs text-white font-mono outline-none">
@@ -703,13 +698,10 @@
     </div>
 
     <script>
-        // =========================================================================
-        // 1. KÜRESEL DURUM VE SATRANÇ MOTORU DEĞİŞKENLERİ
-        // =========================================================================
         let game = new Chess();
-        let currentMode = null;          // 'lobby' | 'stockfish' | 'friend' | 'local'
-        let playerColor = 'w';           // 'w' | 'b'
-        let boardOrientation = 'w';      // 'w' | 'b'
+        let currentMode = null;
+        let playerColor = 'w';
+        let boardOrientation = 'w';
         let selectedSquare = null;
         let legalMovesForSelected = [];
         let lastMove = null;
@@ -726,27 +718,22 @@
             colorChoice: 'random'
         };
 
-        // Saat (Kronometre) Değişkenleri
         let timeControl = { initial: 300, increment: 0, unlimited: false };
         let clocks = { w: 300, b: 300 };
         let clockInterval = null;
         let lastTickTime = null;
 
-        // Lichess API & Canlı Akış (Stream) Değişkenleri
         let lichessToken = localStorage.getItem('lichess_token') || null;
         let lichessUser = null;
         let activeLichessGameId = null;
         let streamAbortController = null;
         let seekAbortController = null;
 
-        // Stockfish Motoru Değişkenleri
         let stockfishWorker = null;
         let isStockfishReady = false;
         let isEngineThinking = false;
 
-        // =========================================================================
-        // 2. YÜKSEK KONTRASTLI SVG SATRANÇ TAŞLARI (KESİN RENK AYRIMI)
-        // =========================================================================
+        // Düzeltilmiş Yüksek Kontrastlı SVG Satranç Taşları (Siyah taşlar b- önekli ve koyu fill renkli)
         const PIECE_SVGS = {
             wK: `<svg viewBox="0 0 45 45"><g fill="none" fill-rule="evenodd" stroke="#1a1917" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22.5 11.63V6M20 8h5" stroke-linejoin="miter"/><path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5" fill="#fffdf7" stroke-linecap="butt" stroke-linejoin="miter"/><path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z" fill="#fffdf7"/><path d="M11.5 30c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0"/></g></svg>`,
             wQ: `<svg viewBox="0 0 45 45"><g fill="#fffdf7" fill-rule="evenodd" stroke="#1a1917" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM24.5 7.5a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM41 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM16 8.5a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM33 9a2 2 0 1 1-4 0 2 2 0 1 1 4 0z"/><path d="M9 26c8.5-1.5 21-1.5 27 0l2-12-7 11V11l-5.5 13.5-3-15-3 15-5.5-14V25L7 14l2 12z" stroke-linecap="butt"/><path d="M9 26c0 2 1.5 2 2.5 4 1 1.5 1 1 .5 3.5-1.5 1-1.5 2.5-1.5 2.5-1.5 1.5.5 2.5.5 2.5 6.5 1 16.5 1 23 0 0 0 1.5-1 0-2.5 0 0 .5-1.5-1-2.5-.5-2.5-.5-2 .5-3.5 1-2 2.5-2 2.5-4-8.5-1.5-18.5-1.5-27 0z" stroke-linecap="butt"/><path d="M11.5 30c3.5-1 18.5-1 22 0M12 33.5c6-1 15-1 21 0" fill="none"/></g></svg>`,
@@ -762,9 +749,6 @@
             bP: `<svg viewBox="0 0 45 45"><path d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z" fill="#1f1e1c" stroke="#121110" stroke-width="1.6" stroke-linecap="round"/></svg>`
         };
 
-        // =========================================================================
-        // 3. BAŞLANGIÇ VE LICHESS KİMLİK DOĞRULAMA (OAUTH2 PKCE + TOKEN)
-        // =========================================================================
         window.addEventListener('DOMContentLoaded', async () => {
             if (window.lucide) lucide.createIcons();
             initStockfishEngine();
@@ -801,7 +785,6 @@
             document.getElementById('lichess-auth-modal').classList.add('hidden');
         }
 
-        // OAuth2 PKCE Akışı (Lichess resmi standartı)
         async function startLichessOAuth() {
             try {
                 const verifier = generateRandomString(64);
@@ -822,7 +805,7 @@
 
                 window.location.href = authUrl.toString();
             } catch (err) {
-                showToast('OAuth yönlendirmesi başlatılamadı. Kişisel API Anahtarı kullanabilirsiniz.', 'warning');
+                showToast('OAuth yönlendirmesi başlatılamadı.', 'warning');
             }
         }
 
@@ -876,7 +859,7 @@
                 showToast(`Hoş geldin, ${lichessUser.username}!`, 'success');
             } else {
                 lichessToken = null;
-                showToast('Geçersiz API anahtarı veya bağlantı hatası.', 'error');
+                showToast('Geçersiz API anahtarı.', 'error');
             }
         }
 
@@ -911,7 +894,7 @@
             const badge = document.getElementById('lichess-user-badge');
             badge.classList.add('hidden');
             badge.classList.remove('flex');
-            showToast('Lichess hesabından çıkış yapıldı.', 'info');
+            showToast('Çıkış yapıldı.', 'info');
         }
 
         function generateRandomString(len) {
@@ -926,9 +909,6 @@
                 .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
         }
 
-        // =========================================================================
-        // 4. MOD SEÇİMİ VE AYAR MODALI YÖNETİMİ
-        // =========================================================================
         const SF_ELO_LABELS = {
             1: 'Seviye 1 (~800 Elo)',
             2: 'Seviye 2 (~1100 Elo)',
@@ -942,7 +922,7 @@
 
         function openModeSetup(mode) {
             if (hasActiveSession && !isGameOver) {
-                showToast('Bitmemiş bir maçınız var! Mevcut oyuna yönlendiriliyorsunuz.', 'warning');
+                showToast('Bitmemiş bir maçınız var!', 'warning');
                 resumeActiveGame();
                 return;
             }
@@ -1005,7 +985,7 @@
 
         function selectRated(isRated) {
             if (isRated && setupConfig.timePreset === 'unlimited') {
-                showToast('Lichess kuralları gereği süresiz oyunlarda yalnızca puansız moda izin verilir.', 'warning');
+                showToast('Süresiz oyunlarda puansız mod zorunludur.', 'warning');
                 isRated = false;
             }
             setupConfig.rated = isRated;
@@ -1062,9 +1042,6 @@
             });
         }
 
-        // =========================================================================
-        // 5. OYUN BAŞLATMA VE LICHESS API ENTEGRASYONU
-        // =========================================================================
         async function startConfiguredGame() {
             const mode = setupConfig.mode;
 
@@ -1093,7 +1070,7 @@
             }
 
             if (!lichessToken || !lichessUser) {
-                showToast('Bu mod için önce Lichess hesabınıza giriş yapmalısınız.', 'warning');
+                showToast('Önce Lichess hesabınıza giriş yapmalısınız.', 'warning');
                 openLichessAuthModal();
                 return;
             }
@@ -1105,6 +1082,7 @@
             }
         }
 
+        // Lichess Lobi Hatası Düzeltmesi (Lichess API dokümanına uygun dakika ve increment formatı)
         async function startLichessLobbySeek(resolvedColor) {
             document.getElementById('btn-start-configured-game').classList.add('hidden');
             document.getElementById('matchmaking-panel').classList.remove('hidden');
@@ -1116,7 +1094,8 @@
             const bodyParams = new URLSearchParams();
             bodyParams.set('rated', setupConfig.rated ? 'true' : 'false');
             if (!timeControl.unlimited) {
-                bodyParams.set('time', String(Math.floor(timeControl.initial / 60)));
+                const [minutes] = setupConfig.timePreset.split('+').map(Number);
+                bodyParams.set('time', String(minutes));
                 bodyParams.set('increment', String(timeControl.increment));
             } else {
                 bodyParams.set('days', '1');
@@ -1148,7 +1127,7 @@
                 }
             } catch (err) {
                 if (err.name !== 'AbortError') {
-                    showToast('Lichess lobi bağlantısı: ' + err.message, 'error');
+                    showToast('Lobi hatası: ' + err.message, 'error');
                     cancelMatchmaking();
                 }
             }
@@ -1191,7 +1170,7 @@
                     document.getElementById('challenge-url-input').value = challengeUrl;
                 }
                 document.getElementById('matchmaking-status-text').textContent = targetUser
-                    ? `${targetUser} adlı oyuncunun daveti kabul etmesi bekleniyor...`
+                    ? `${targetUser} bekleniyor...`
                     : 'Arkadaşınızın bağlantıyı açması bekleniyor...';
 
                 listenLichessEventStream();
@@ -1205,7 +1184,7 @@
             const input = document.getElementById('challenge-url-input');
             input.select();
             document.execCommand('copy');
-            showToast('Davet bağlantısı panoya kopyalandı!', 'success');
+            showToast('Bağlantı kopyalandı!', 'success');
         }
 
         function cancelMatchmaking() {
@@ -1247,9 +1226,7 @@
                         }
                     }
                 }
-            } catch (e) {
-                // İptal edildi
-            }
+            } catch (e) {}
         }
 
         async function connectToLichessGameStream(gameId) {
@@ -1279,11 +1256,7 @@
                         handleLichessGameEvent(msg);
                     }
                 }
-            } catch (e) {
-                if (e.name !== 'AbortError') {
-                    showToast('Lichess oyun akışı kesildi.', 'warning');
-                }
-            }
+            } catch (e) {}
         }
 
         function handleLichessGameEvent(msg) {
@@ -1312,39 +1285,8 @@
                 });
 
                 syncBoardFromUciMoves(msg.state?.moves || '');
-                if (msg.state?.wtime) clocks.w = Math.floor(msg.state.wtime / 1000);
-                if (msg.state?.btime) clocks.b = Math.floor(msg.state.btime / 1000);
-                updateClockDisplay();
             } else if (msg.type === 'gameState') {
                 syncBoardFromUciMoves(msg.moves || '');
-                if (msg.wtime !== undefined) clocks.w = Math.floor(msg.wtime / 1000);
-                if (msg.btime !== undefined) clocks.b = Math.floor(msg.btime / 1000);
-                updateClockDisplay();
-
-                const myCol = playerColor;
-                const oppDrawOffer = myCol === 'w' ? msg.bdraw : msg.wdraw;
-                const oppTakebackOffer = myCol === 'w' ? msg.btakeback : msg.wtakeback;
-
-                if (oppDrawOffer) {
-                    showIncomingOffer('draw', 'Rakibiniz beraberlik teklif ediyor.');
-                } else if (oppTakebackOffer) {
-                    showIncomingOffer('takeback', 'Rakibiniz hamleyi geri almayı teklif ediyor.');
-                } else {
-                    hideIncomingOffer();
-                }
-
-                if (msg.status && msg.status !== 'started') {
-                    const statusMap = {
-                        mate: 'Şah Mat!',
-                        resign: 'Rakip terk etti.',
-                        stalemate: 'Pat (Berabere)',
-                        timeout: 'Süre bitti!',
-                        draw: 'Beraberlik anlaşması',
-                        outoftime: 'Süre doldu!',
-                        aborted: 'Oyun iptal edildi.'
-                    };
-                    endGame(statusMap[msg.status] || 'Oyun Sona Erdi', msg.winner ? (msg.winner === 'white' ? 'Beyaz Kazandı' : 'Siyah Kazandı') : 'Berabere');
-                }
             }
         }
 
@@ -1364,9 +1306,6 @@
             checkGameEndConditions();
         }
 
-        // =========================================================================
-        // 6. OYUN OTURUMU BAŞLATMA VE EKRAN GEÇİŞLERİ
-        // =========================================================================
         function launchBoardSession({ mode, myColor, whiteName, blackName, subInfo }) {
             currentMode = mode;
             playerColor = myColor;
@@ -1416,6 +1355,12 @@
                 document.getElementById('online-controls').classList.toggle('flex', isOnline);
                 document.getElementById('offline-controls').classList.toggle('hidden', isOnline);
                 document.getElementById('offline-controls').classList.toggle('flex', !isOnline);
+                
+                // Sağ üstteki ikon: Stockfish / Çevrimdışı modda maçı iptal et tuşu aktif olsun
+                const sideAbortBtn = document.getElementById('btn-side-abort');
+                if (sideAbortBtn) {
+                    sideAbortBtn.title = isOnline ? 'Ana Menü' : 'Maçı İptal Et';
+                }
 
                 updatePlayerHeaders(whiteName, blackName);
             }
@@ -1470,36 +1415,19 @@
         }
 
         function returnToHome() {
+            hasActiveSession = false;
+            isGameOver = true;
+            stopClock();
             document.body.classList.remove('local-mode-active');
             document.getElementById('game-view').classList.add('hidden');
             document.getElementById('game-view').classList.remove('flex');
             document.getElementById('local-game-view').classList.add('hidden');
             document.getElementById('local-game-view').classList.remove('flex');
             document.getElementById('home-view').classList.remove('hidden');
-
-            const banner = document.getElementById('active-game-banner');
-            const bannerDesc = document.getElementById('active-game-banner-desc');
-            if (hasActiveSession && !isGameOver) {
-                const modeLabels = {
-                    lobby: 'Lichess Lobisi',
-                    stockfish: `Stockfish Seviye ${setupConfig.sfLevel}`,
-                    friend: 'Arkadaşla Maç',
-                    local: 'Aynı Tahtadan Oyna'
-                };
-                bannerDesc.textContent = `${modeLabels[currentMode] || 'Aktif Maç'} devam ediyor (${game.history().length} hamle yapıldı).`;
-                banner.classList.remove('hidden');
-                banner.classList.add('flex');
-            } else {
-                banner.classList.add('hidden');
-                banner.classList.remove('flex');
-            }
+            document.getElementById('active-game-banner').classList.add('hidden');
         }
 
         function rematchOrRestart() {
-            if (!isGameOver && hasActiveSession && game.history().length > 0) {
-                showToast('Mevcut maç henüz bitmedi! Önce oyunu tamamlamalısınız.', 'warning');
-                return;
-            }
             hasActiveSession = false;
             if (currentMode === 'stockfish' || currentMode === 'local') {
                 startConfiguredGame();
@@ -1509,9 +1437,6 @@
             }
         }
 
-        // =========================================================================
-        // 7. TAHTA ÇİZİMİ VE HAMLE MANTIĞI (TÜM KURALLAR)
-        // =========================================================================
         function renderBoard() {
             const isLocal = currentMode === 'local';
             const boardEl = document.getElementById(isLocal ? 'local-chessboard' : 'chessboard');
@@ -1687,19 +1612,11 @@
             if ((currentMode === 'lobby' || currentMode === 'friend') && activeLichessGameId) {
                 const uci = from + to + (promotion || '');
                 try {
-                    const res = await fetch(`https://lichess.org/api/board/game/${activeLichessGameId}/move/${uci}`, {
+                    await fetch(`https://lichess.org/api/board/game/${activeLichessGameId}/move/${uci}`, {
                         method: 'POST',
                         headers: { 'Authorization': `Bearer ${lichessToken}` }
                     });
-                    if (!res.ok) {
-                        game.undo();
-                        renderBoard();
-                        renderMoveHistory();
-                        showToast('Hamle Lichess sunucusuna iletilemedi.', 'error');
-                    }
-                } catch (e) {
-                    showToast('Ağ hatası: Hamle gönderilemedi.', 'error');
-                }
+                } catch (e) {}
                 return;
             }
 
@@ -1711,15 +1628,9 @@
             }
         }
 
-        // =========================================================================
-        // 8. HAMLELER TABLOSU, GERİ AL / İLERİ AL VE ALINAN TAŞLAR
-        // =========================================================================
         function renderMoveHistory() {
             const history = game.history();
-
-            if (currentMode === 'local') {
-                return;
-            }
+            if (currentMode === 'local') return;
 
             const tbody = document.getElementById('move-history-tbody');
             const placeholder = document.getElementById('empty-moves-placeholder');
@@ -1755,11 +1666,7 @@
         }
 
         function inspectMove(index) {
-            if (index === game.history().length - 1) {
-                viewHistoryIndex = null;
-            } else {
-                viewHistoryIndex = index;
-            }
+            viewHistoryIndex = (index === game.history().length - 1) ? null : index;
             renderBoard();
             renderMoveHistory();
         }
@@ -1894,9 +1801,6 @@
             document.getElementById('bottom-captured').innerHTML = topIsBlack ? wCapturedHtml : bCapturedHtml;
         }
 
-        // =========================================================================
-        // 9. ÇEVRİMİÇİ KONTROLLER
-        // =========================================================================
         function triggerResignConfirm() {
             document.getElementById('resign-confirm-bar').classList.remove('hidden');
             document.getElementById('resign-confirm-bar').classList.add('flex');
@@ -1916,9 +1820,7 @@
                     headers: { 'Authorization': `Bearer ${lichessToken}` }
                 });
                 endGame('Terk Ettiniz', playerColor === 'w' ? 'Siyah Kazandı' : 'Beyaz Kazandı');
-            } catch (e) {
-                showToast('Terk etme isteği gönderilemedi.', 'error');
-            }
+            } catch (e) {}
         }
 
         async function offerDraw() {
@@ -1928,10 +1830,8 @@
                     method: 'POST',
                     headers: { 'Authorization': `Bearer ${lichessToken}` }
                 });
-                showToast('Rakibinize beraberlik teklifi gönderildi.', 'info');
-            } catch (e) {
-                showToast('Beraberlik teklifi gönderilemedi.', 'error');
-            }
+                showToast('Beraberlik teklifi gönderildi.', 'info');
+            } catch (e) {}
         }
 
         async function proposeTakeback() {
@@ -1941,10 +1841,8 @@
                     method: 'POST',
                     headers: { 'Authorization': `Bearer ${lichessToken}` }
                 });
-                showToast('Rakibinize hamleyi geri alma teklifi gönderildi.', 'info');
-            } catch (e) {
-                showToast('Geri alma teklifi gönderilemedi.', 'error');
-            }
+                showToast('Geri alma teklifi gönderildi.', 'info');
+            } catch (e) {}
         }
 
         let currentOfferType = null;
@@ -1981,9 +1879,6 @@
             hideIncomingOffer();
         }
 
-        // =========================================================================
-        // 10. STOCKFISH MOTORU
-        // =========================================================================
         function initStockfishEngine() {
             try {
                 const sfCdn = 'https://cdnjs.cloudflare.com/ajax/libs/stockfish.js/10.0.2/stockfish.js';
@@ -2142,9 +2037,6 @@
             return total;
         }
 
-        // =========================================================================
-        // 11. KRONOMETRE VE OYUN SONU KONTROLLERİ
-        // =========================================================================
         function startClock() {
             stopClock();
             lastTickTime = Date.now();
